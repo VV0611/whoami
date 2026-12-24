@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>whoami · 慢慢认识自己</title>
+<meta name="description" content="2 分钟的小测验，测完会给你一张手帐风格的档案卡：你的口头禅、最受不了什么、不为人知的小秘密。还能跟另一半配对，看你们最有默契和最容易吵架的地方。华语 / English / 한국어">
+<meta property="og:type" content="website">
+<meta property="og:title" content="whoami · 慢慢认识自己">
+<meta property="og:description" content="2 分钟测完，拿一张属于你的档案卡。叫另一半也测一次，看你们的配对报告。">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF6EC; --paper-2:#F4EDDF; --ink:#4A4039; --ink-soft:#9B8B7C;
+  --line:#D9CBB8; --card:#FFFCF6;
+  --c1:#E8A838; --c1-bg:#FCF0D6; --c1-deep:#B47F1E;
+  --c2:#F0806B; --c2-bg:#FDE4DD; --c2-deep:#C25742;
+  --c3:#6E9BC2; --c3-bg:#E1EDF7; --c3-deep:#45709B;
+  --c4:#9B82C9; --c4-bg:#EBE3F7; --c4-deep:#6F56A0;
+  --accent:#E8A838; --accent-bg:#FCF0D6; --accent-deep:#B47F1E;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang TC","PingFang SC","Hiragino Sans GB","Noto Sans TC","Apple SD Gothic Neo","Malgun Gothic","Microsoft JhengHei",system-ui,sans-serif;
+  color:var(--ink);background:var(--paper);min-height:100dvh;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 16%,rgba(232,168,56,.07) 0 38%,transparent 70%),
+                   radial-gradient(circle at 88% 74%,rgba(155,130,201,.07) 0 38%,transparent 70%);
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .28 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:10px 18px 46px}
+.hand{font-family:"Caveat",cursive}
+.ch{display:block;width:100%;height:auto;user-select:none}
+
+/* language switch */
+.langbar{display:flex;justify-content:flex-end;gap:2px;margin-bottom:8px}
+.langbar button{
+  border:none;background:none;cursor:pointer;font-family:inherit;font-size:12px;
+  color:var(--ink-soft);padding:5px 9px;border-radius:999px;letter-spacing:.04em;
+}
+.langbar button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 0 var(--line)}
+
+.btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;
+  letter-spacing:.03em;color:#fff;background:var(--accent);padding:15px 18px;border-radius:16px;
+  box-shadow:0 4px 0 var(--accent-deep),0 8px 18px rgba(74,64,57,.14);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-deep),0 4px 10px rgba(74,64,57,.14)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.6px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn+.btn{margin-top:10px}
+.back{background:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;color:var(--ink-soft);padding:10px 2px;margin-top:4px}
+
+.tape{position:absolute;width:82px;height:26px;background:rgba(240,214,160,.55);
+  border-left:1px dashed rgba(255,255,255,.6);border-right:1px dashed rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(74,64,57,.1)}
+.tape.tl{top:-11px;left:16px;transform:rotate(-7deg)}
+.tape.tr{top:-11px;right:16px;transform:rotate(6deg)}
+
+.hero{text-align:center;padding-top:6px;margin-bottom:22px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.3em;color:var(--ink-soft);
+  border:1.4px dashed var(--line);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.hero h1{font-size:29px;line-height:1.34;margin:0 0 8px}
+.hero h1 em{font-style:normal;color:var(--c2)}
+.hero .sub{font-size:13.5px;color:var(--ink-soft);margin:0}
+
+.scard{position:relative;display:flex;align-items:center;gap:13px;background:var(--card);border-radius:16px;
+  padding:14px 15px;margin-bottom:10px;box-shadow:0 2px 0 var(--line),0 6px 14px rgba(74,64,57,.07);
+  border:1.6px solid transparent;width:100%;text-align:left;font-family:inherit;color:inherit}
+.scard.live{cursor:pointer}
+.scard.live:active{transform:scale(.99)}
+.scard .se{flex:0 0 48px;height:48px;border-radius:14px;background:var(--paper-2);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:21px}
+.scard .se img{width:112%;max-width:none;margin-bottom:-6px}
+.scard .sb{flex:1;min-width:0}
+.scard .st{font-size:15.5px;font-weight:700;line-height:1.3}
+.scard .sd{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-top:2px}
+.scard .sg{flex:0 0 auto;font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);
+  border:1.3px dashed var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.scard.live .sg{border:none;background:var(--accent);color:#fff;font-weight:700}
+
+.codebox{margin-top:20px;background:var(--card);border-radius:16px;padding:16px;
+  box-shadow:0 2px 0 var(--line),0 6px 14px rgba(74,64,57,.07)}
+.codebox h4{margin:0 0 4px;font-size:14px}
+.codebox p{margin:0 0 11px;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.coderow{display:flex;gap:8px}
+.coderow input{flex:1;min-width:0;font-family:inherit;font-size:16px;letter-spacing:.3em;text-transform:uppercase;
+  text-align:center;border:1.6px dashed var(--line);border-radius:12px;padding:11px 8px;background:var(--paper);
+  color:var(--ink);outline:none}
+.coderow input:focus{border-color:var(--accent);border-style:solid}
+.coderow button{flex:0 0 auto;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;
+  color:#fff;background:var(--accent);border-radius:12px;padding:0 18px}
+.cerr{font-size:12px;color:var(--c2-deep);margin:8px 0 0;min-height:16px}
+
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.gbtn{cursor:pointer;font-family:inherit;color:inherit;background:var(--card);border:1.8px solid var(--line);
+  border-radius:18px;padding:20px 10px;text-align:center;box-shadow:0 3px 0 var(--line)}
+.gbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.gbtn .gi{font-size:30px;line-height:1}
+.gbtn .gt{font-size:15px;font-weight:700;margin-top:6px}
+
+.bar{height:7px;background:var(--paper-2);border-radius:999px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+.step{font-size:12px;color:var(--ink-soft);text-align:right;margin-bottom:18px}
+.step b{color:var(--accent);font-size:15px}
+.qcard{position:relative;background:var(--card);border-radius:20px;padding:24px 20px 20px;
+  box-shadow:0 2px 0 var(--line),0 10px 24px rgba(74,64,57,.09);animation:slideIn .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qnum{font-size:30px;color:var(--line);line-height:1}
+.qtext{font-size:18.5px;font-weight:700;line-height:1.5;margin:0 0 18px}
+.opt{display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.5;
+  color:var(--ink);background:var(--paper);border:1.6px solid transparent;border-radius:14px;padding:13px 15px;
+  margin-bottom:9px;transition:transform .12s,border-color .12s,background .12s}
+.opt:active{transform:scale(.985)}
+.opt.sel{background:var(--accent-bg);border-color:var(--accent)}
+
+.shot{position:relative;background:var(--card);border-radius:20px;padding:22px 18px 20px;margin-bottom:16px;
+  box-shadow:0 2px 0 var(--line),0 12px 28px rgba(74,64,57,.11)}
+.shot-head{text-align:center;margin-bottom:16px}
+.shot-head .lbl{font-size:11px;letter-spacing:.3em;word-spacing:.5em;color:var(--ink-soft)}
+.shot-head .en{font-size:26px;color:var(--accent);line-height:1.1;margin-top:2px}
+.polaroid{width:172px;margin:0 auto 14px;background:#fff;padding:11px 11px 32px;border-radius:4px;
+  box-shadow:0 6px 16px rgba(74,64,57,.18);transform:rotate(-2.2deg)}
+.polaroid .frame{background:var(--accent-bg);border-radius:3px;aspect-ratio:1;padding:4px;overflow:hidden}
+.polaroid .cap{text-align:center;font-size:17px;color:var(--ink-soft);margin-top:7px}
+.tname{text-align:center;font-size:26px;font-weight:700;letter-spacing:.03em;margin:2px 0 4px;line-height:1.25}
+.tline{text-align:center;font-size:13.5px;color:var(--ink-soft);padding:0 8px 16px;
+  border-bottom:1.6px dashed var(--line);margin-bottom:14px}
+.row{display:flex;gap:10px;padding:8px 0;align-items:baseline}
+.row+.row{border-top:1.4px dashed var(--line)}
+.row .k{flex:0 0 80px;font-size:12px;color:var(--accent-deep);font-weight:700;letter-spacing:.02em;line-height:1.4}
+.row .v{flex:1;font-size:14px;line-height:1.55}
+.secret{margin-top:14px;background:var(--accent-bg);border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.6}
+.secret .t{font-size:11px;letter-spacing:.18em;color:var(--accent-deep);font-weight:700;margin-bottom:4px}
+.sig{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;color:var(--ink-soft);gap:10px}
+
+.invite{position:relative;background:var(--card);border-radius:18px;padding:22px 18px;
+  box-shadow:0 2px 0 var(--line),0 10px 22px rgba(74,64,57,.09);margin-bottom:14px}
+.invite h3{font-size:17px;margin:0 0 6px}
+.invite p{font-size:13.5px;color:var(--ink-soft);margin:0 0 15px;line-height:1.6}
+.bigcode{text-align:center;background:var(--paper);border:1.8px dashed var(--line);border-radius:14px;
+  padding:14px;margin-bottom:11px}
+.bigcode .cl{font-size:10.5px;letter-spacing:.24em;color:var(--ink-soft)}
+.bigcode .cv{font-size:34px;font-weight:700;letter-spacing:.22em;color:var(--accent-deep);line-height:1.25}
+
+.match{position:relative;border-radius:24px;padding:26px 20px 22px;margin-bottom:16px;overflow:hidden;
+  background:linear-gradient(165deg,#FFE3EC 0%,#FFF0F4 38%,#EEF4FD 72%,#E3EDFB 100%);
+  box-shadow:0 10px 30px rgba(120,100,140,.16)}
+.match::before,.match::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.match::before{width:150px;height:150px;top:-56px;right:-42px;background:rgba(255,255,255,.5)}
+.match::after{width:116px;height:116px;bottom:-44px;left:-36px;background:rgba(255,255,255,.42)}
+.match>*{position:relative;z-index:1}
+.mstar{position:absolute;z-index:1;font-size:13px;opacity:.65}
+.mhead{text-align:center;margin-bottom:4px}
+.mhead .l{font-size:10.5px;letter-spacing:.3em;word-spacing:.5em;color:#9A7E92}
+.mhead .t{font-size:19px;font-weight:700;margin-top:3px;color:#5B4A58}
+.duo{display:flex;align-items:flex-end;justify-content:center;margin:12px 0 2px}
+.duo .p{width:118px;position:relative}
+.duo .p:first-child{margin-right:-26px;z-index:2}
+.duo .p:last-child{margin-left:-26px;z-index:1}
+.duo .p.flip .disc .ch{transform:scaleX(-1)}
+.duo .disc{border-radius:50%;aspect-ratio:1;padding:7px;overflow:hidden;
+  box-shadow:0 6px 16px rgba(120,100,140,.2),inset 0 0 0 3px rgba(255,255,255,.85)}
+.duo .p:first-child .disc{background:#FFD4E2}
+.duo .p:last-child .disc{background:#CFE1F7}
+.duo .lk{align-self:center;font-size:21px;margin:0 -4px 30px;z-index:3;position:relative}
+.duo .nm{text-align:center;font-size:12.5px;font-weight:700;margin-top:7px;color:#5B4A58;line-height:1.3}
+.duo .wh{text-align:center;font-size:10.5px;color:#9A7E92}
+.pct{text-align:center;margin:14px 0 2px}
+.pct .n{font-size:54px;font-weight:700;line-height:1;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#F2789F,#7FA6E0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pct .u{font-size:21px}
+.pct .t{font-size:10.5px;letter-spacing:.3em;color:#9A7E92;margin-top:2px}
+.mb{background:rgba(255,255,255,.72);border-radius:17px;padding:14px 16px;margin-top:11px;
+  box-shadow:0 2px 8px rgba(120,100,140,.07)}
+.mb .h{font-size:12.5px;font-weight:700;letter-spacing:.04em;margin-bottom:5px}
+.mb .b{font-size:13.8px;line-height:1.72;color:#4F4450}
+.mb.good .h{color:#D1588A}.mb.risk .h{color:#C2724A}.mb.tip .h{color:#5C7FBD}
+.msig{text-align:center;font-size:10.5px;color:#9A7E92;margin-top:14px;letter-spacing:.04em}
+
+.scroll-hint{text-align:center;color:var(--ink-soft);font-size:12px;margin:26px 0 8px;letter-spacing:.08em}
+.scroll-hint i{display:block;font-style:normal;font-size:18px;margin-top:2px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(5px);opacity:1}}
+.series .sh{font-size:12px;letter-spacing:.28em;color:var(--ink-soft);text-align:center}
+.series .ss{font-size:13.5px;color:var(--ink-soft);text-align:center;margin:4px 0 18px}
+.foot{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:20px;line-height:1.7}
+.loading{text-align:center;color:var(--ink-soft);font-size:13px;padding:60px 0}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="langbar" id="langbar"></div><div id="app"><div class="loading">· · ·</div></div></div>
+
+<script>
+/* ===================== 介面文字（三语） ===================== */
+const UI = {
+zh:{
+  code:"zh", htmlLang:"zh-Hant", label:"中文",
+  brand:"档 案 所",
+  homeTitle:'一个一个<br><em>慢慢认识自己</em>',
+  homeSub:"每个测验 8 题・约 2 分钟・测完有一张你的档案卡",
+  metaDesc:"2 分钟的小测验，测完会给你一张手帐风格的档案卡。还能跟另一半配对，看你们最有默契和最容易吵架的地方。",
+  playNow:"现在玩", soon:"即将推出", played:"玩过了",
+  codeTitle:"收到配对码？",
+  codeHint:"输入另一半传给你的 4 位码，就能看到你们的配对报告。",
+  codeBtn:"查看", codeErr:"这个码看起来不对，再检查一下？",
+  homeFoot:"测完可以把结果传给另一半<br>两个人都测过，就看得到配对报告",
+  pickRole:'先选一个<br><em>你的角色</em>',
+  pickRoleSub:"只会影响档案卡上的样子，题目和结果都一样",
+  girl:"女生", boy:"男生",
+  backHome:"← 回去选测验", backPrev:"← 上一题",
+  invited:n=>`<b>${n}</b> 邀请你一起测。<br>你测完就会看到你们两个的配对报告。`,
+  fourTypes:"四 种 类 型", start:"开始测验",
+  yourType:"Y O U R  T Y P E",
+  fields:{charge:["充电方式","电从哪来"],saying:["口头禅","口头禅"],
+          love:["最喜欢","最有电的"],hate:["最受不了","最耗电的"]},
+  secret:"不为人知的小秘密",
+  match:"M A T C H", pct:"契 合 度",
+  mGood:"✿ 你们最有默契的地方", mRisk:"⚡ 你们的高危时刻", mTip:"✎ 一句话建议",
+  you:"你", them:"他", matchFoot:"配对报告",
+  inviteTitle:"叫另一半也测一次 💞",
+  inviteHint:"把链接或这组码传给他。他测完会拿到一份配对报告，再传回来，你这边也看得到同一份。",
+  inviteCode:"你 的 邀 请 码",
+  sendBackTitle:"把报告传回给他 💌",
+  sendBackHint:"他那边还看不到这份报告。把下面的链接或配对码传回去，他就能看到一模一样的内容。",
+  keepTitle:"把这份报告留下来 🔖",
+  keepHint:"这组码就是你们的配对报告，随时输进首页都能再看一次。",
+  pairCode:"配 对 码", copy:"复制链接", copied:"已复制 ✓",
+  nextTitle:"下 一 个 测 什 么", nextSub:"认识完彼此，也认识一下自己",
+  shotFoot:"截图保存，或分享到限时动态",
+  scrollMore:"还有别的可以测",
+  moreTitle:"更 多 测 试", moreSub:"一个一个，慢慢把自己看清楚",
+  soonList:[
+    {emo:"🏠",t:"家庭角色档案",d:"在家里，你其实站在什么位置"},
+    {emo:"🎭",t:"朋友圈角色",d:"在一群人里面，你是哪一种存在"},
+    {emo:"⚡",t:"吵架风格",d:"冲突来的时候，你会变成谁"},
+    {emo:"🔮",t:"十年后的你",d:"现在的选择，会把你带去哪里"}]
+},
+en:{
+  code:"en", htmlLang:"en", label:"EN",
+  brand:"W H O A M I",
+  homeTitle:'Get to know yourself,<br><em>one quiz at a time</em>',
+  homeSub:"8 questions · about 2 minutes · you get a profile card at the end",
+  metaDesc:"A 2-minute quiz that hands you a scrapbook-style profile card. Pair up with your partner to see where you click and where you clash.",
+  playNow:"Play", soon:"Coming soon", played:"Done",
+  codeTitle:"Got a pairing code?",
+  codeHint:"Enter the 4-character code they sent you to see your pairing report.",
+  codeBtn:"Open", codeErr:"That code doesn't look right — want to check it?",
+  homeFoot:"Send your result to your partner<br>Once you've both taken it, the pairing report unlocks",
+  pickRole:'First, pick<br><em>your character</em>',
+  pickRoleSub:"Only changes how your card looks. Same questions, same result.",
+  girl:"Girl", boy:"Boy",
+  backHome:"← Back to quizzes", backPrev:"← Previous",
+  invited:n=>`<b>${n}</b> invited you to take this.<br>Finish it and you'll both see your pairing report.`,
+  fourTypes:"F O U R  T Y P E S", start:"Start the quiz",
+  yourType:"Y O U R  T Y P E",
+  fields:{charge:["Recharges on","Energy from"],saying:["Catchphrase","Catchphrase"],
+          love:["Loves","Feels alive when"],hate:["Can't stand","Drains them"]},
+  secret:"The part nobody knows",
+  match:"M A T C H", pct:"M A T C H  S C O R E",
+  mGood:"✿ Where you two click", mRisk:"⚡ Where it tends to break", mTip:"✎ One thing to try",
+  you:"You", them:"Them", matchFoot:"pairing report",
+  inviteTitle:"Get your partner to take it 💞",
+  inviteHint:"Send them the link or this code. They'll get a pairing report, and when they send it back, you'll see the same one.",
+  inviteCode:"Y O U R  C O D E",
+  sendBackTitle:"Send the report back 💌",
+  sendBackHint:"They can't see this yet. Send the link or pairing code back and they'll get exactly the same report.",
+  keepTitle:"Keep this report 🔖",
+  keepHint:"This code is your pairing report. Enter it on the home page any time to open it again.",
+  pairCode:"P A I R  C O D E", copy:"Copy link", copied:"Copied ✓",
+  nextTitle:"W H A T ' S  N E X T", nextSub:"You've figured out each other — now figure out yourself",
+  shotFoot:"Screenshot it, or put it on your story",
+  scrollMore:"There's more to take",
+  moreTitle:"M O R E  Q U I Z Z E S", moreSub:"One at a time, until you see yourself clearly",
+  soonList:[
+    {emo:"🏠",t:"Your role at home",d:"Where you actually stand in your family"},
+    {emo:"🎭",t:"Your role in the group",d:"Who you become in a room full of friends"},
+    {emo:"⚡",t:"How you argue",d:"Who you turn into when things get tense"},
+    {emo:"🔮",t:"You in ten years",d:"Where today's choices are quietly taking you"}]
+},
+ko:{
+  code:"ko", htmlLang:"ko", label:"한국어",
+  brand:"기 록 소",
+  homeTitle:'하나씩,<br><em>천천히 나를 알아가기</em>',
+  homeSub:"8문항 · 약 2분 · 끝나면 나만의 프로필 카드가 나와요",
+  metaDesc:"2분이면 끝나는 테스트. 다이어리 느낌의 프로필 카드를 받고, 연인과 짝을 맞춰 잘 맞는 부분과 부딪히는 부분까지 확인해요.",
+  playNow:"하러 가기", soon:"준비 중", played:"완료",
+  codeTitle:"짝 코드를 받으셨나요?",
+  codeHint:"상대가 보낸 4자리 코드를 넣으면 둘의 궁합 리포트를 볼 수 있어요.",
+  codeBtn:"열기", codeErr:"코드가 맞지 않는 것 같아요. 다시 확인해 주세요.",
+  homeFoot:"결과를 상대에게 보내 보세요<br>둘 다 해보면 궁합 리포트가 열려요",
+  pickRole:'먼저<br><em>내 캐릭터</em>를 골라요',
+  pickRoleSub:"카드에 나오는 모습만 달라져요. 질문과 결과는 같아요.",
+  girl:"여자", boy:"남자",
+  backHome:"← 테스트 목록으로", backPrev:"← 이전 문항",
+  invited:n=>`<b>${n}</b> 님이 함께 하자고 보냈어요.<br>끝내면 둘의 궁합 리포트가 바로 나와요.`,
+  fourTypes:"네 가 지  유 형", start:"테스트 시작",
+  yourType:"Y O U R  T Y P E",
+  fields:{charge:["충전되는 순간","에너지는 어디서"],saying:["입버릇","입버릇"],
+          love:["좋아하는 것","살아나는 순간"],hate:["못 견디는 것","방전되는 순간"]},
+  secret:"아무도 모르는 비밀",
+  match:"M A T C H", pct:"궁 합 지 수",
+  mGood:"✿ 둘이 제일 잘 맞는 부분", mRisk:"⚡ 부딪히기 쉬운 순간", mTip:"✎ 한마디 조언",
+  you:"나", them:"상대", matchFoot:"궁합 리포트",
+  inviteTitle:"상대도 해보게 해요 💞",
+  inviteHint:"링크나 이 코드를 보내세요. 상대가 끝내면 궁합 리포트를 받고, 다시 보내주면 나도 같은 걸 볼 수 있어요.",
+  inviteCode:"내  초  대  코  드",
+  sendBackTitle:"리포트를 다시 보내주세요 💌",
+  sendBackHint:"상대는 아직 이 리포트를 못 봐요. 아래 링크나 코드를 보내면 똑같은 내용을 볼 수 있어요.",
+  keepTitle:"이 리포트 저장해 두기 🔖",
+  keepHint:"이 코드가 곧 둘의 궁합 리포트예요. 첫 화면에 입력하면 언제든 다시 열려요.",
+  pairCode:"짝  코  드", copy:"링크 복사", copied:"복사됨 ✓",
+  nextTitle:"다 음 은  뭘  해 볼 까", nextSub:"서로를 알았으면, 이제 나를 알아볼 차례",
+  shotFoot:"캡처해서 저장하거나 스토리에 올려보세요",
+  scrollMore:"더 해볼 수 있어요",
+  moreTitle:"다 른  테 스 트", moreSub:"하나씩, 나를 선명하게",
+  soonList:[
+    {emo:"🏠",t:"집에서의 나",d:"가족 안에서 나는 사실 어떤 자리일까"},
+    {emo:"🎭",t:"친구들 사이의 나",d:"여럿이 모이면 나는 어떤 사람이 될까"},
+    {emo:"⚡",t:"싸울 때의 나",d:"갈등이 오면 나는 누가 되는가"},
+    {emo:"🔮",t:"10년 뒤의 나",d:"지금의 선택이 나를 어디로 데려갈까"}]
+}};
+const LANGS = ["zh","en","ko"];
+
+/* 测验的静态设定（跟语言无关） */
+const TEST_META = {
+  love: { idx:0, emoji:"💞", gendered:true,  art:g=>"chars/"+g+"/", fieldSet:0,
+          order:["planner","clingy","timer","kite"], accent:["--c1","--c1-bg","--c1-deep"] },
+  inner:{ idx:1, emoji:"🫧", gendered:false, art:()=>"chars/a/",    fieldSet:1,
+          order:["otter","bee","cat","owl"],        accent:["--c3","--c3-bg","--c3-deep"] }
+};
+const TEST_IDS = ["love","inner"];
+
+/* ===================== 配对码 ===================== */
+const AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789", M=31, CUBE=M*M*M, K=2731, OFF=619;
+function egcd(a,b){if(!b)return[a,1,0];const[g,x,y]=egcd(b,a%b);return[g,y,x-Math.floor(a/b)*y];}
+function modinv(a,m){const[g,x]=egcd(((a%m)+m)%m,m);return g===1?((x%m)+m)%m:1;}
+const KINV=modinv(K,CUBE);
+const packV=(t,gA,gB,a,b)=>((((t*2+gA)*2+gB)*5+a)*5+b);
+function unpackV(v){const b=v%5;v=(v-b)/5;const a=v%5;v=(v-a)/5;const gB=v%2;v=(v-gB)/2;const gA=v%2;return{testIdx:(v-gA)/2,gA,gB,a,b};}
+function makeCode(t,gA,gB,a,b){
+  let x=(packV(t,gA,gB,a,b)*K+OFF)%CUBE,s="";
+  for(let i=0;i<3;i++){s=AB[x%M]+s;x=Math.floor(x/M);}
+  let sum=0;for(const c of s)sum+=AB.indexOf(c);
+  return s+AB[sum%M];
+}
+function readCode(code){
+  const s=String(code||"").toUpperCase().replace(/[^A-Z2-9]/g,"");
+  if(s.length!==4)return null;
+  const body=s.slice(0,3);let sum=0;
+  for(const c of body){const i=AB.indexOf(c);if(i<0)return null;sum+=i;}
+  if(AB[sum%M]!==s[3])return null;
+  let x=0;for(const c of body)x=x*M+AB.indexOf(c);
+  const v=(((x-OFF)%CUBE+CUBE)*KINV)%CUBE;
+  if(v>199)return null;
+  const r=unpackV(v);
+  if(r.testIdx>=TEST_IDS.length||r.a>3)return null;
+  return r;
+}
+
+/* ===================== 状态 ===================== */
+let LANG="zh", L=UI.zh, DATA=null, T=null;
+let gender="m", pGender="m", idx=0, answers=[], partnerType=null;
+let pending=null;                       // 语言切换后要回到哪一页
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mem={save(k,v){try{localStorage.setItem(k,v);}catch(e){}},read(k){try{return localStorage.getItem(k);}catch(e){return null;}}};
+const artSrc=(t,k,g)=>t.art(g)+k+".webp";
+const img=(t,k,g)=>`<img class="ch" src="${artSrc(t,k,g)}" alt="" draggable="false">`;
+const top0=()=>window.scrollTo({top:0,behavior:"instant"});
+const fld=(key)=>L.fields[key][T?TEST_META[T.id].fieldSet:0];
+
+function bindTest(id){ T = Object.assign({id}, TEST_META[id], DATA[id]); return T; }
+function theme(t){
+  const r=document.documentElement.style, c=t?t.accent:["--c1","--c1-bg","--c1-deep"];
+  r.setProperty("--accent",`var(${c[0]})`);
+  r.setProperty("--accent-bg",`var(${c[1]})`);
+  r.setProperty("--accent-deep",`var(${c[2]})`);
+}
+function preload(t,g){t.order.forEach(k=>{const i=new Image();i.src=artSrc(t,k,g);});}
+
+/* ===================== 语言 ===================== */
+function pickInitialLang(){
+  // 1) 网址指定优先：?lang=en / ?lang=ko（推广不同市场时用）
+  const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+  if(UI[q]) return q;
+  // 2) 之前选过的语言
+  const saved=mem.read("whoami_lang");
+  if(saved&&UI[saved]) return saved;
+  // 3) 预设中文。流量多半来自华语内容，而且不少大马用户手机设的是英文，
+  //    跟着系统语言判断反而会把华语读者送到英文版。
+  return "zh";
+}
+function loadLang(code){
+  return new Promise((res,rej)=>{
+    if(window.__QUIZ__&&window.__QUIZ__[code]){ res(window.__QUIZ__[code]); return; }
+    const s=document.createElement("script");
+    s.src="lang/"+code+".js";
+    s.onload=()=>{ const d=window.__QUIZ__&&window.__QUIZ__[code];
+                   d?res(d):rej(new Error("no data")); };
+    s.onerror=()=>rej(new Error("load failed"));
+    document.head.appendChild(s);
+  });
+}
+function renderLangbar(){
+  document.getElementById("langbar").innerHTML =
+    LANGS.map(c=>`<button data-l="${c}" class="${c===LANG?"on":""}">${esc(UI[c].label)}</button>`).join("");
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>switchLang(b.dataset.l));
+}
+async function switchLang(code){
+  if(code===LANG) return;
+  try{ DATA=await loadLang(code); }catch(e){ return; }
+  LANG=code; L=UI[code]; mem.save("whoami_lang",code);
+  document.documentElement.lang=L.htmlLang;
+  try{
+    const u=new URL(location.href);
+    code==="zh" ? u.searchParams.delete("lang") : u.searchParams.set("lang",code);
+    history.replaceState(null,"",u);
+  }catch(e){}
+  const md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content",L.metaDesc);
+  if(T) bindTest(T.id);
+  renderLangbar();
+  (pending||renderHome)();                 // 回到切换前那一页
+}
+
+/* ===================== 首页 ===================== */
+function seriesList(active){
+  const live=TEST_IDS.map(id=>{const m=TEST_META[id],d=DATA[id];return `
+    <button class="scard live" data-go="${id}">
+      <div class="se">${img(Object.assign({},m,d),m.order[0],"m")}</div>
+      <div class="sb"><div class="st">${esc(d.title)}</div><div class="sd">${esc(d.sub)}</div></div>
+      <div class="sg">${id===active?esc(L.played):esc(L.playNow)}</div>
+    </button>`}).join("");
+  const soon=L.soonList.map(x=>`
+    <div class="scard">
+      <div class="se">${x.emo}</div>
+      <div class="sb"><div class="st">${esc(x.t)}</div><div class="sd">${esc(x.d)}</div></div>
+      <div class="sg">${esc(L.soon)}</div>
+    </div>`).join("");
+  return live+soon;
+}
+function wireCards(){
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+    bindTest(b.dataset.go); partnerType=null; idx=0; answers=[];
+    theme(T); T.gendered?renderGender():(gender="m",preload(T,"m"),renderIntro());
+  });
+}
+function renderHome(){
+  pending=renderHome; T=null; theme(null);
+  app.innerHTML=`
+  <div class="hero">
+    <span class="kicker">${esc(L.brand)}</span>
+    <h1>${L.homeTitle}</h1>
+    <p class="sub">${esc(L.homeSub)}</p>
+  </div>
+  <div class="series">${seriesList(null)}</div>
+  <div class="codebox">
+    <h4>${esc(L.codeTitle)}</h4>
+    <p>${esc(L.codeHint)}</p>
+    <div class="coderow">
+      <input id="ci" maxlength="5" placeholder="• • • •" autocomplete="off" spellcheck="false">
+      <button id="cb">${esc(L.codeBtn)}</button>
+    </div>
+    <p class="cerr" id="ce"></p>
+  </div>
+  <p class="foot">${L.homeFoot}</p>`;
+  wireCards();
+  const i=document.getElementById("ci"), e=document.getElementById("ce");
+  const submit=()=>{
+    const r=readCode(i.value);
+    if(!r){ e.textContent=L.codeErr; return; }
+    openCode(r);
+  };
+  document.getElementById("cb").onclick=submit;
+  i.onkeydown=ev=>{if(ev.key==="Enter")submit();};
+  i.oninput=()=>{e.textContent="";};
+  top0();
+}
+function openCode(r){
+  bindTest(TEST_IDS[r.testIdx]); theme(T);
+  if(r.b<4){ showMatch(T.order[r.a], r.gA?"f":"m", T.order[r.b], r.gB?"f":"m", null); return; }
+  partnerType=T.order[r.a]; pGender=r.gA?"f":"m";
+  T.gendered ? renderGender() : (gender="m",preload(T,gender),renderIntro());
+}
+
+/* ===================== 性别 ===================== */
+function renderGender(){
+  pending=renderGender;
+  app.innerHTML=`
+  <div class="hero" style="margin-bottom:6px">
+    <span class="kicker">${esc(T.title)}</span>
+    <h1 style="font-size:25px">${L.pickRole}</h1>
+    <p class="sub">${esc(L.pickRoleSub)}</p>
+  </div>
+  <div class="gpick">
+    <button class="gbtn" data-g="f"><div class="gi">🙋‍♀️</div><div class="gt">${esc(L.girl)}</div></button>
+    <button class="gbtn" data-g="m"><div class="gi">🙋‍♂️</div><div class="gt">${esc(L.boy)}</div></button>
+  </div>
+  <button class="back" id="bk">${esc(L.backHome)}</button>`;
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gender=b.dataset.g;preload(T,gender);renderIntro();});
+  document.getElementById("bk").onclick=renderHome;
+  top0();
+}
+
+/* ===================== 测验前 ===================== */
+function renderIntro(){
+  pending=renderIntro;
+  const inv=partnerType?`
+    <div class="invite" style="margin-bottom:18px"><div class="tape tl"></div>
+      <p style="margin:0;font-size:13.5px">${L.invited(esc(T.types[partnerType].name))}</p>
+    </div>`:"";
+  app.innerHTML=`
+  <div class="hero">
+    <span class="kicker">${esc(T.title)}</span>
+    <h1>${T.lead}</h1>
+    <p class="sub">${esc(T.sub)}</p>
+  </div>
+  ${inv}
+  <div class="shot" style="padding:20px 16px 18px;margin-bottom:18px">
+    <div class="tape tl"></div><div class="tape tr"></div>
+    <div style="font-size:12px;letter-spacing:.2em;color:var(--ink-soft);text-align:center;margin-bottom:12px">${esc(L.fourTypes)}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${T.order.map(k=>{const y=T.types[k];return `
+        <div style="border:1.5px dashed var(--line);border-radius:14px;padding:10px 8px;text-align:center">
+          <div style="width:100%;max-width:84px;margin:0 auto">${img(T,k,gender)}</div>
+          <div style="font-size:13px;font-weight:700;margin-top:4px;line-height:1.3">${esc(y.name)}</div>
+          <div style="font-size:10.5px;color:var(--ink-soft);line-height:1.4;margin-top:2px">${esc(y.tag)}</div>
+        </div>`}).join("")}
+    </div>
+  </div>
+  <button class="btn" id="go">${esc(L.start)}</button>
+  <button class="back" id="bk">${esc(L.backHome)}</button>`;
+  document.getElementById("go").onclick=()=>{idx=0;answers=[];renderQ();};
+  document.getElementById("bk").onclick=renderHome;
+  top0();
+}
+
+/* ===================== 答题 ===================== */
+function renderQ(){
+  pending=renderQ;
+  const q=T.questions[idx], n=T.questions.length;
+  app.innerHTML=`
+    <div class="bar"><i style="width:${(idx/n)*100}%"></i></div>
+    <div class="step"><b>${idx+1}</b> / ${n}</div>
+    <div class="qcard"><div class="tape tl"></div>
+      <div class="qnum hand">Q${idx+1}</div>
+      <p class="qtext">${esc(q.q)}</p>
+      ${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("")}
+    </div>
+    <button class="back" id="bk">${esc(idx>0?L.backPrev:L.backHome)}</button>`;
+  requestAnimationFrame(()=>{const b=app.querySelector(".bar i"); if(b) b.style.width=((idx+1)/n)*100+"%";});
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    b.classList.add("sel"); answers[idx]=q.o[+b.dataset.i][1];
+    setTimeout(()=>{ idx++; idx<n?renderQ():renderDone(tally(),partnerType); },230);
+  });
+  document.getElementById("bk").onclick=()=>{ idx>0?(idx--,renderQ()):renderHome(); };
+}
+function tally(){
+  const n={}; T.order.forEach(k=>n[k]=0); answers.forEach(a=>n[a]++);
+  return T.order.reduce((best,k)=>n[k]>n[best]?k:best, T.order[0]);
+}
+
+/* ===================== 结果 ===================== */
+function profileCard(me){
+  const y=T.types[me];
+  return `
+  <div class="shot"><div class="tape tl"></div><div class="tape tr"></div>
+    <div class="shot-head"><div class="lbl">${esc(L.yourType)}</div><div class="en hand">${esc(y.en)}</div></div>
+    <div class="polaroid"><div class="frame">${img(T,me,gender)}</div>
+      <div class="cap hand">${esc(TEST_META[T.id].emoji+" "+y.name)}</div></div>
+    <div class="tname">${esc(y.name)}</div>
+    <div class="tline">${esc(y.tag)}</div>
+    <div class="row"><div class="k">${esc(fld("charge"))}</div><div class="v">${esc(y.charge)}</div></div>
+    <div class="row"><div class="k">${esc(fld("saying"))}</div><div class="v">${esc(y.saying)}</div></div>
+    <div class="row"><div class="k">${esc(fld("love"))}</div><div class="v">${esc(y.love)}</div></div>
+    <div class="row"><div class="k">${esc(fld("hate"))}</div><div class="v">${esc(y.hate)}</div></div>
+    <div class="secret"><div class="t">${esc(L.secret)}</div>${esc(y.secret)}</div>
+    <div class="sig"><span>${esc(T.title)}</span><span class="hand" style="font-size:15px">No.${T.order.indexOf(me)+1} / 4</span></div>
+  </div>`;
+}
+function pairOf(a,b){
+  const i=T.order.indexOf(a), j=T.order.indexOf(b);
+  const [x,y]= i<=j?[a,b]:[b,a];
+  return T.pairs[x+"|"+y];
+}
+function matchCard(aT,aG,bT,bG,youAre){
+  const p=pairOf(aT,bT), A=T.types[aT], B=T.types[bT];
+  const wh=w=>youAre===null?"":(youAre===w?L.you:L.them);
+  return `
+  <div class="match">
+    <span class="mstar" style="top:16px;left:20px">✦</span>
+    <span class="mstar" style="top:40px;right:26px">❤</span>
+    <span class="mstar" style="bottom:70px;left:16px">✦</span>
+    <div class="mhead"><div class="l">${esc(L.match)}</div><div class="t">${esc(T.matchTitle)}</div></div>
+    <div class="duo">
+      <div class="p"><div class="disc">${img(T,aT,aG)}</div>
+        <div class="nm">${esc(A.name)}</div><div class="wh">${esc(wh("a"))}</div></div>
+      <div class="lk">💞</div>
+      <div class="p flip"><div class="disc">${img(T,bT,bG)}</div>
+        <div class="nm">${esc(B.name)}</div><div class="wh">${esc(wh("b"))}</div></div>
+    </div>
+    <div class="pct"><div class="n">${p.s}<span class="u">%</span></div><div class="t">${esc(L.pct)}</div></div>
+    <div class="mb good"><div class="h">${esc(L.mGood)}</div><div class="b">${esc(p.g)}</div></div>
+    <div class="mb risk"><div class="h">${esc(L.mRisk)}</div><div class="b">${esc(p.r)}</div></div>
+    <div class="mb tip"><div class="h">${esc(L.mTip)}</div><div class="b">${esc(p.t)}</div></div>
+    <div class="msig">${esc(T.title)} · ${esc(L.matchFoot)}</div>
+  </div>`;
+}
+const linkFor=code=>location.origin+location.pathname+"?r="+code+(LANG!=="zh"?"&lang="+LANG:"");
+function inviteBox(title,hint,label,code){
+  return `<div class="invite"><div class="tape tl"></div>
+    <h3>${esc(title)}</h3><p>${esc(hint)}</p>
+    <div class="bigcode"><div class="cl">${esc(label)}</div><div class="cv">${esc(code)}</div></div>
+    <button class="btn" id="cp">${esc(L.copy)}</button></div>`;
+}
+const nextBox=()=>`<div class="series" style="margin-top:22px">
+  <div class="sh">${esc(L.nextTitle)}</div><p class="ss">${esc(L.nextSub)}</p>${seriesList(T.id)}</div>
+  <p class="foot">${esc(L.shotFoot)}</p>`;
+
+function showMatch(aT,aG,bT,bG,youAre){
+  const code=makeCode(TEST_META[T.id].idx, aG==="f"?1:0, bG==="f"?1:0, T.order.indexOf(aT), T.order.indexOf(bT));
+  if(youAre===null){ const seen=mem.read("whoami_"+T.id); if(seen===aT)youAre="a"; else if(seen===bT)youAre="b"; }
+  pending=()=>showMatch(aT,aG,bT,bG,youAre);
+  app.innerHTML = matchCard(aT,aG,bT,bG,youAre)
+    + inviteBox(L.keepTitle,L.keepHint,L.pairCode,code) + nextBox();
+  copyBtn(linkFor(code)); wireCards(); top0();
+}
+function renderDone(me,other){
+  theme(T); mem.save("whoami_"+T.id,me);
+  pending=()=>renderDone(me,other);
+  if(other){
+    const code=makeCode(TEST_META[T.id].idx, pGender==="f"?1:0, gender==="f"?1:0,
+                        T.order.indexOf(other), T.order.indexOf(me));
+    app.innerHTML = matchCard(other,pGender,me,gender,"b") + profileCard(me)
+      + inviteBox(L.sendBackTitle,L.sendBackHint,L.pairCode,code) + nextBox();
+    copyBtn(linkFor(code));
+  }else{
+    const code=makeCode(TEST_META[T.id].idx, gender==="f"?1:0, 0, T.order.indexOf(me), 4);
+    app.innerHTML = profileCard(me)
+      + inviteBox(L.inviteTitle,L.inviteHint,L.inviteCode,code) + nextBox();
+    copyBtn(linkFor(code));
+  }
+  wireCards(); top0();
+}
+function copyBtn(url){
+  const b=document.getElementById("cp"); if(!b) return;
+  b.onclick=async()=>{
+    try{ await navigator.clipboard.writeText(url); }
+    catch(_){ const ta=document.createElement("textarea"); ta.value=url; ta.style.position="fixed";
+      ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");}catch(__){} document.body.removeChild(ta); }
+    b.textContent=L.copied; setTimeout(()=>{b.textContent=L.copy;},1800);
+  };
+}
+
+/* ===================== 启动 ===================== */
+(async function boot(){
+  LANG=pickInitialLang(); L=UI[LANG];
+  document.documentElement.lang=L.htmlLang;
+  const md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content",L.metaDesc);
+  renderLangbar();
+  try{ DATA=await loadLang(LANG); }
+  catch(e){
+    if(LANG!=="zh"){ try{ DATA=await loadLang("zh"); LANG="zh"; L=UI.zh; renderLangbar(); }catch(_){} }
+  }
+  if(!DATA){ app.innerHTML=`<p class="loading">· · ·</p>`; return; }
+  const r=readCode(new URLSearchParams(location.search).get("r"));
+  r ? openCode(r) : renderHome();
+})();
+</script>
+</body>
+</html>
