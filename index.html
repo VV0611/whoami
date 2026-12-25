@@ -22,6 +22,11 @@
   --c3:#8FAEC8; --c3-bg:#E9F1F8; --c3-deep:#5F819F;
   --c4:#A896CA; --c4-bg:#F0EAF8; --c4-deep:#7A66A6;
   --c5:#92B6A4; --c5-bg:#E8F1EC; --c5-deep:#618873;
+  --c6:#E2A3BC; --c6-bg:#FBEBF1; --c6-deep:#B7708B;
+  --c7:#C8AE63; --c7-bg:#F8F2DF; --c7-deep:#957F32;
+  --c8:#A8968A; --c8-bg:#F0ECE8; --c8-deep:#756558;
+  --c9:#A8BE7C; --c9-bg:#F1F5E7; --c9-deep:#718A48;
+  --c10:#8691BE; --c10-bg:#ECEEF7; --c10-deep:#5A6694;
   --accent:#D9A463; --accent-bg:#FAF2E5; --accent-deep:#A87936;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -60,6 +65,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .tape.tr{top:-11px;right:16px;transform:rotate(6deg)}
 
 .hero{text-align:center;padding-top:6px;margin-bottom:22px}
+.cast{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:16px 0 -2px}
+.cast img{width:56px;height:56px;object-fit:contain}
+.cast img.tall{width:66px;height:66px}
+@media(max-width:360px){.cast img{width:50px;height:50px}.cast img.tall{width:58px;height:58px}}
 .kicker{display:inline-block;font-size:11.5px;letter-spacing:.2em;color:var(--ink-soft);
   border:1.4px dashed var(--line);border-radius:999px;padding:5px 15px;margin-bottom:15px}
 .hero h1{font-size:28px;line-height:1.5;letter-spacing:.015em;font-weight:600;margin:0 0 10px}
@@ -213,10 +222,10 @@ zh:{
   invited:n=>`<b>${n}</b> 邀请你一起测。<br>你测完就会看到你们两个的配对报告。`,
   fourTypes:"四 种 类 型", start:"开始测验",
   yourType:"Y O U R  T Y P E",
-  fields:{charge:["充电方式","电从哪来","吵完怎么消气","回得多快","怎样才会回血","心动的时候","安全感来自","在家的位置"],
-          saying:["口头禅","口头禅","吵架时会说","常打的一句","累的时候会说","最常说的","结账前会说","最常讲的"],
-          love:["最喜欢","最有电的","这时候最需要","最喜欢收到","最有用的一句","最想收到","花得最爽","最想听到"],
-          hate:["最受不了","最耗电的","最怕听到","最受不了","最不想听到","最怕遇到","最心痛的","最怕听到"]},
+  fields:{charge:["充电方式","电从哪来","吵完怎么消气","回得多快","怎样才会回血","心动的时候","安全感来自","在家的位置","在群组里","十年后的日常"],
+          saying:["口头禅","口头禅","吵架时会说","常打的一句","累的时候会说","最常说的","结账前会说","最常讲的","最常发的","那时候你会说"],
+          love:["最喜欢","最有电的","这时候最需要","最喜欢收到","最有用的一句","最想收到","花得最爽","最想听到","最有成就感","你会庆幸"],
+          hate:["最受不了","最耗电的","最怕听到","最受不了","最不想听到","最怕遇到","最心痛的","最怕听到","最怕的","你会偶尔想起"]},
   secret:"不为人知的小秘密",
   match:"M A T C H", pct:"契 合 度",
   mGood:"✿ 你们最有默契的地方", mRisk:"⚡ 你们的高危时刻", mTip:"✎ 一句话建议",
@@ -241,9 +250,7 @@ zh:{
   shotFoot:"截图保存，或分享到限时动态",
   scrollMore:"还有别的可以测",
   moreTitle:"更 多 测 试", moreSub:"一个一个，慢慢把自己看清楚",
-  soonList:[
-    {emo:"🎭",t:"朋友圈角色",d:"在一群人里面，你是哪一种存在"},
-    {emo:"🔮",t:"十年后的你",d:"现在的选择，会把你带去哪里"}]
+  soonList:[]
 },
 en:{
   code:"en", htmlLang:"en", label:"EN",
@@ -263,10 +270,10 @@ en:{
   invited:n=>`<b>${n}</b> invited you to take this.<br>Finish it and you'll both see your pairing report.`,
   fourTypes:"F O U R  T Y P E S", start:"Start the quiz",
   yourType:"Y O U R  T Y P E",
-  fields:{charge:["Recharges on","Energy from","Cools down","Reply speed","Recovers by","When falling","Feels safe when","At home"],
-          saying:["Catchphrase","Catchphrase","In a fight","Go-to line","When drained","Says most","At checkout","Says most"],
-          love:["Loves","Comes alive","Needs most","Loves getting","What helps","Wants to get","Best spend","Wants to hear"],
-          hate:["Can't stand","Drains them","Can't bear","Can't stand","Don't say","Dreads","Hurts most","Dreads hearing"]},
+  fields:{charge:["Recharges on","Energy from","Cools down","Reply speed","Recovers by","When falling","Feels safe when","At home","In the group chat","Ten years on"],
+          saying:["Catchphrase","Catchphrase","In a fight","Go-to line","When drained","Says most","At checkout","Says most","Usually sends","You'll say"],
+          love:["Loves","Comes alive","Needs most","Loves getting","What helps","Wants to get","Best spend","Wants to hear","Best feeling","You'll be glad"],
+          hate:["Can't stand","Drains them","Can't bear","Can't stand","Don't say","Dreads","Hurts most","Dreads hearing","Dreads","Still thinks about"]},
   secret:"The part nobody knows",
   match:"M A T C H", pct:"M A T C H  S C O R E",
   mGood:"✿ Where you two click", mRisk:"⚡ Where it tends to break", mTip:"✎ One thing to try",
@@ -291,9 +298,7 @@ en:{
   shotFoot:"Screenshot it, or put it on your story",
   scrollMore:"There's more to take",
   moreTitle:"M O R E  Q U I Z Z E S", moreSub:"One at a time, until you see yourself clearly",
-  soonList:[
-    {emo:"🎭",t:"Your role in the group",d:"Who you become in a room full of friends"},
-    {emo:"🔮",t:"You in ten years",d:"Where today's choices are quietly taking you"}]
+  soonList:[]
 },
 ko:{
   code:"ko", htmlLang:"ko", label:"한국어",
@@ -313,10 +318,10 @@ ko:{
   invited:n=>`<b>${n}</b> 님이 함께 하자고 보냈어요.<br>끝내면 둘의 궁합 리포트가 바로 나와요.`,
   fourTypes:"네 가 지  유 형", start:"테스트 시작",
   yourType:"Y O U R  T Y P E",
-  fields:{charge:["충전되는 순간","에너지는 어디서","화 푸는 법","답장 속도","회복하는 법","설렐 때","안심되는 건","집에서의 자리"],
-          saying:["입버릇","입버릇","싸울 때","자주 쓰는 말","지칠 때 하는 말","자주 하는 말","결제 전에","자주 하는 말"],
-          love:["좋아하는 것","살아나는 순간","필요한 것","받으면 좋은 것","도움이 되는 말","받고 싶은 것","제일 신나는 지출","듣고 싶은 말"],
-          hate:["못 견디는 것","방전되는 순간","듣기 싫은 말","못 견디는 것","듣기 싫은 말","제일 무서운 것","제일 아픈 것","듣기 싫은 말"]},
+  fields:{charge:["충전되는 순간","에너지는 어디서","화 푸는 법","답장 속도","회복하는 법","설렐 때","안심되는 건","집에서의 자리","단톡방에서","10년 뒤의 일상"],
+          saying:["입버릇","입버릇","싸울 때","자주 쓰는 말","지칠 때 하는 말","자주 하는 말","결제 전에","자주 하는 말","자주 보내는 것","그때 할 말"],
+          love:["좋아하는 것","살아나는 순간","필요한 것","받으면 좋은 것","도움이 되는 말","받고 싶은 것","제일 신나는 지출","듣고 싶은 말","제일 뿌듯한 것","다행인 것"],
+          hate:["못 견디는 것","방전되는 순간","듣기 싫은 말","못 견디는 것","듣기 싫은 말","제일 무서운 것","제일 아픈 것","듣기 싫은 말","제일 무서운 것","가끔 떠오르는 것"]},
   secret:"아무도 모르는 비밀",
   match:"M A T C H", pct:"궁 합 지 수",
   mGood:"✿ 둘이 제일 잘 맞는 부분", mRisk:"⚡ 부딪히기 쉬운 순간", mTip:"✎ 한마디 조언",
@@ -343,9 +348,7 @@ ko:{
   shotFoot:"캡처해서 저장하거나 스토리에 올려보세요",
   scrollMore:"더 해볼 수 있어요",
   moreTitle:"다 른  테 스 트", moreSub:"하나씩, 나를 선명하게",
-  soonList:[
-    {emo:"🎭",t:"친구들 사이의 나",d:"여럿이 모이면 나는 어떤 사람이 될까"},
-    {emo:"🔮",t:"10년 뒤의 나",d:"지금의 선택이 나를 어디로 데려갈까"}]
+  soonList:[]
 }};
 const LANGS = ["zh","en","ko"];
 
@@ -366,9 +369,13 @@ const TEST_META = {
   money:{ idx:6, invite:"anyone",  emoji:"💸", gendered:false, art:()=>"chars/w/",   fieldSet:6,
           order:["saver","ledger","gifter","joy"],       accent:["--c7","--c7-bg","--c7-deep"] },
   home: { idx:7, invite:"family",  emoji:"🏠", gendered:true,  art:g=>"chars/h"+g+"/", fieldSet:7,
-          order:["carry","speak","quiet","own"],         accent:["--c8","--c8-bg","--c8-deep"] }
+          order:["carry","speak","quiet","own"],         accent:["--c8","--c8-bg","--c8-deep"] },
+  circle:{ idx:8, invite:"anyone", emoji:"🎭", gendered:false, art:()=>"chars/s/", fieldSet:8,
+          order:["host","spark","advisor","ghost"],      accent:["--c9","--c9-bg","--c9-deep"] },
+  future:{ idx:9, invite:"anyone", emoji:"🔮", gendered:true,  art:g=>"chars/f"+g+"/", fieldSet:9,
+          order:["rooted","roam","craft","seeking"],     accent:["--c10","--c10-bg","--c10-deep"] }
 };
-const TEST_IDS = ["love","inner","fight","chat","tired","romance","money","home"];
+const TEST_IDS = ["love","inner","fight","chat","tired","romance","money","home","circle","future"];
 
 /* ===================== 配对码 ===================== */
 const AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789", M=31, CUBE=M*M*M, K=2731, OFF=619;
@@ -498,6 +505,13 @@ function renderHome(){
     <span class="kicker">${esc(L.brand)}</span>
     <h1>${L.homeTitle}</h1>
     <p class="sub">${esc(L.homeSub)}</p>
+    <div class="cast">
+      <img src="chars/f/planner.webp" class="tall" alt="" loading="eager">
+      <img src="chars/r/direct.webp" alt="" loading="eager">
+      <img src="chars/s/advisor.webp" alt="" loading="eager">
+      <img src="chars/fm/roam.webp" class="tall" alt="" loading="eager">
+      <img src="chars/c/sticker.webp" alt="" loading="eager">
+    </div>
   </div>
   <div class="series">${seriesList(null)}</div>
   <div class="codebox">
