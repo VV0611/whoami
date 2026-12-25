@@ -58,28 +58,28 @@ love: {
       ["Itinerary done, meals included","planner"],
       ["Too excited to sleep, nothing packed","clingy"],
       ["My part is handled, the rest is up to them","timer"]]},
-    {q:"Both at home, on your own phones all evening",o:[
-      ["Perfect. Being next to each other is the whole point","clingy"],
-      ["This is nice. We can each do our own thing","timer"],
-      ["Thinks maybe we should watch something together instead","planner"],
-      ["Might just fall asleep like this. No big deal","kite"]]},
-    {q:"They say \u201Clet's go somewhere next month\u201D",o:[
-      ["Opens flight and hotel tabs that same night","planner"],
-      ["Sure, let's see closer to the time","kite"],
-      ["Thrilled \u2014 immediately starts daydreaming about it together","clingy"],
-      ["Checks their own schedule for that week first","timer"]]}
+    {q:"What you're actually afraid of",o:[
+      ["Everything I planned falling apart","planner"],
+      ["Them suddenly not needing me","clingy"],
+      ["Saying it and being told I'm overreacting","timer"],
+      ["Being tied down. Reporting in just to breathe","kite"]]},
+    {q:"What you most want from them",o:[
+      ["To plan it for me, just once","planner"],
+      ["To come closer without me having to ask","clingy"],
+      ["To give me time, but not leave","timer"],
+      ["To trust that I come back","kite"]]}
   ],
   pairs:{
-    "planner|planner":{s:92,g:"You both put each other in the calendar, so neither of you ever gets forgotten. What you agree on actually happens \u2014 rarer in a relationship than it sounds.",r:"When your plans collide, neither of you wants to be the one who moves. And you spiral together: one starts worrying and the other picks it straight up.",t:"Keep one weekend a month with nothing planned at all. Make yourselves sit in it."},
-    "planner|clingy":{s:88,g:"One handles the plan, one handles the mood, and the split happens by itself. The Hugger reminds the Planner that just being together was always enough.",r:"One is sorting out the itinerary while the other just wants to lie down and cuddle. Over time the Planner starts to feel like the only one putting effort in.",t:"Hugger, plan something yourself once in a while \u2014 even just booking a table. What the Planner wants isn't help, it's proof you were thinking about the two of you too."},
-    "planner|timer":{s:76,g:"You're both on time, so you never waste energy waiting or wondering. \u201CWhere are you?\u201D barely exists between you.",r:"The Planner wants to plan together; the Timekeeper just wants their own part sorted. The Planner ends up feeling shut out, like you're on parallel tracks.",t:"Timekeeper, just say your plan out loud. You don't have to change it \u2014 the Planner wants to be in the loop, not in charge."},
-    "planner|kite":{s:64,g:"One draws the map, the other walks you off it. The most surprising fit of the four \u2014 the Kite shows the Planner everything that wasn't in the plan.",r:"The Planner booked the restaurant; the Kite says \u201Clet's just wander\u201D at the door. One feels their effort was wasted, the other feels tied down.",t:"Kite, it's fine to want to change the plan \u2014 just say it before you leave the house, not outside the restaurant. Timing matters more than the content."},
-    "clingy|clingy":{s:90,g:"You can be glued together all day without getting bored, and neither of you is the first to say it's time to go. The kind of sweet that makes other people wince.",r:"Nobody hits the brakes, so your world shrinks down to just the two of you. And when you fight, you both fall apart \u2014 neither of you is the calm one.",t:"Take turns being the one who says \u201Clet's do our own thing today.\u201D Not because the love faded, but because missing each other needs somewhere to grow."},
-    "clingy|timer":{s:58,g:"One says the feelings out loud, the other quietly gets things done. What's missing between you isn't love, it's translation.",r:"The Hugger wants to settle it now; the Timekeeper needs to go quiet first. That gap gets read as \u201Cthey don't care about me\u201D almost every time.",t:"Timekeeper, try \u201Cgive me two hours and I promise I'll come back to this.\u201D Silence with a deadline is something the Hugger can actually wait through."},
-    "clingy|kite":{s:62,g:"Neither of you wants to be boxed in by a plan, so you can leave whenever you feel like it. There's an ease to you two that other people can't fake.",r:"One wants to get closer, one wants room. The more you chase, the more they drift \u2014 your only loop, but the big one.",t:"Kite, telling them where you are once does more than being asked ten times. One message breaks the whole cycle."},
-    "timer|timer":{s:84,g:"You both understand why people need to be alone, so nothing needs explaining and nothing gets misread. The quiet between you is comfortable, not awkward.",r:"You're both too good at handling things internally. Small things stack up into big ones, and neither of you opens the conversation.",t:"Set a regular time just for \u201Chere's what's been on my mind.\u201D Don't wait until something's wrong."},
+    "planner|planner":{s:74,g:"You both put each other in the calendar, so neither of you ever gets forgotten. What you agree on actually happens \u2014 rarer in a relationship than it sounds.",r:"When your plans collide, neither of you wants to be the one who moves. And you spiral together: one starts worrying and the other picks it straight up.",t:"Keep one weekend a month with nothing planned at all. Make yourselves sit in it."},
+    "planner|clingy":{s:84,g:"One handles the plan, one handles the mood, and the split happens by itself. The Hugger reminds the Planner that just being together was always enough.",r:"One is sorting out the itinerary while the other just wants to lie down and cuddle. Over time the Planner starts to feel like the only one putting effort in.",t:"Hugger, plan something yourself once in a while \u2014 even just booking a table. What the Planner wants isn't help, it's proof you were thinking about the two of you too."},
+    "planner|timer":{s:66,g:"You're both on time, so you never waste energy waiting or wondering. \u201CWhere are you?\u201D barely exists between you.",r:"The Planner wants to plan together; the Timekeeper just wants their own part sorted. The Planner ends up feeling shut out, like you're on parallel tracks.",t:"Timekeeper, just say your plan out loud. You don't have to change it \u2014 the Planner wants to be in the loop, not in charge."},
+    "planner|kite":{s:56,g:"One draws the map, the other walks you off it. The most surprising fit of the four \u2014 the Kite shows the Planner everything that wasn't in the plan.",r:"The Planner booked the restaurant; the Kite says \u201Clet's just wander\u201D at the door. One feels their effort was wasted, the other feels tied down.",t:"Kite, it's fine to want to change the plan \u2014 just say it before you leave the house, not outside the restaurant. Timing matters more than the content."},
+    "clingy|clingy":{s:78,g:"You can be glued together all day without getting bored, and neither of you is the first to say it's time to go. The kind of sweet that makes other people wince.",r:"Nobody hits the brakes, so your world shrinks down to just the two of you. And when you fight, you both fall apart \u2014 neither of you is the calm one.",t:"Take turns being the one who says \u201Clet's do our own thing today.\u201D Not because the love faded, but because missing each other needs somewhere to grow."},
+    "clingy|timer":{s:54,g:"One says the feelings out loud, the other quietly gets things done. What's missing between you isn't love, it's translation.",r:"The Hugger wants to settle it now; the Timekeeper needs to go quiet first. That gap gets read as \u201Cthey don't care about me\u201D almost every time.",t:"Timekeeper, try \u201Cgive me two hours and I promise I'll come back to this.\u201D Silence with a deadline is something the Hugger can actually wait through."},
+    "clingy|kite":{s:44,g:"Neither of you performs. When one wants to be close they get very close, and when one wants to go they don't pretend otherwise. There are almost no hidden signals between you.",r:"One wants to get closer, one wants room. The more you chase, the more they drift \u2014 your only loop, but the big one.",t:"Kite, telling them where you are once does more than being asked ten times. One message breaks the whole cycle."},
+    "timer|timer":{s:80,g:"You both understand why people need to be alone, so nothing needs explaining and nothing gets misread. The quiet between you is comfortable, not awkward.",r:"You're both too good at handling things internally. Small things stack up into big ones, and neither of you opens the conversation.",t:"Set a regular time just for \u201Chere's what's been on my mind.\u201D Don't wait until something's wrong."},
     "timer|kite":{s:72,g:"You both need space and neither of you pushes. A lot of couples never get that kind of breathing room.",r:"One wants a time agreed on, the other says \u201Cwe'll see.\u201D The number of plans that never happen slowly adds up, and then becomes the norm.",t:"Timekeeper, ask \u201Cwhat time\u201D one less time. Kite, give a rough answer one more time. Half a step each is enough."},
-    "kite|kite":{s:70,g:"The freest pair of the four. Neither of you ties the other down, and you both stay whole people on your own.",r:"Free enough to forget to make plans at all. You're unlikely to argue your way out of this \u2014 but very likely to drift out of it, which is much harder to notice.",t:"Pick one ritual and keep it. Once a month is fine. Just don't leave all of it to chance."}
+    "kite|kite":{s:64,g:"The freest pair of the four. Neither of you ties the other down, and you both stay whole people on your own.",r:"Free enough to forget to make plans at all. You're unlikely to argue your way out of this \u2014 but very likely to drift out of it, which is much harder to notice.",t:"Pick one ritual and keep it. Once a month is fine. Just don't leave all of it to chance."}
   }
 },
 
@@ -140,28 +140,28 @@ inner: {
       ["Let it go. The right people will get it","owl"],
       ["Prove it by doing, not by talking","bee"],
       ["It bothers me, but I won't chase them to explain","cat"]]},
-    {q:"Before a big decision",o:[
-      ["Think it all the way through, then tell people","owl"],
-      ["Ask everyone I know what they'd do","otter"],
-      ["Lists, research, side-by-side comparison","bee"],
-      ["Go with the gut. Close enough is decided","cat"]]},
-    {q:"The image that gives you the most energy —",o:[
-      ["Walking alone down a street you don't know","cat"],
-      ["Talking with friends until three in the morning","otter"],
-      ["Finally finishing the thing you've put off for weeks","bee"],
-      ["Late at night, alone, something finally making sense","owl"]]}
+    {q:"What you most fear people think of you",o:[
+      ["Too emotional. Too much","otter"],
+      ["Worthless the moment I stop","bee"],
+      ["Cold. Hard to get close to","cat"],
+      ["Overthinking everything. Hard to follow","owl"]]},
+    {q:"What you actually need",o:[
+      ["One person I don't have to cheer up","otter"],
+      ["Someone saying \u201Cit's okay to stop\u201D","bee"],
+      ["Someone who doesn't push, but stays","cat"],
+      ["Someone who hears the whole thing without cutting in","owl"]]}
   ],
   pairs:{
-    "otter|otter":{s:88,g:"You both recharge by talking, so everything gets laid out. Very little gets left to sit overnight.",r:"You both want to talk and nobody's listening. On a bad day you both need comforting at the same time, and neither of you has the energy to be the listener.",t:"Take turns being the listener. Ask \u201Cdo you have the energy right now?\u201D before you start."},
-    "otter|bee":{s:72,g:"One gets the feelings out, the other gets the thing done. You work well side by side and it never gets heavy.",r:"The Otter wants to talk about how it felt; the Bee jumps straight to the fix. The Otter ends up feeling skipped over.",t:"Bee, listen all the way through before offering the solution. Even three more minutes changes it."},
-    "otter|cat":{s:62,g:"One warm, one still. Both of you are a bit more yourselves around the other.",r:"The Otter wants to share, the Cat wants quiet. The Otter reads the silence as anger; the Cat finds the Otter a lot.",t:"Cat, when you go quiet, say \u201CI'm just tired, not upset.\u201D That one line stops the Otter spiralling."},
-    "otter|owl":{s:58,g:"The biggest contrast of the four. The Otter pulls the Owl out of the house; the Owl slows the Otter down.",r:"The Otter wants it resolved now; the Owl can't speak until they've finished thinking. That gap gets read as coldness.",t:"Owl, just say \u201CI need time, but I am thinking about it.\u201D The Otter can wait through that."},
-    "bee|bee":{s:80,g:"You both act instead of announce. You work together almost wordlessly \u2014 nothing needs assigning.",r:"Neither of you says how you feel. The task gets done and you call it closed, so none of it has anywhere to go.",t:"Book one hour a week where nothing gets done. Feelings only, no to-do list."},
-    "bee|cat":{s:70,g:"Neither of you wants feelings laid out on the table, so being together costs very little energy.",r:"You both assume the other is fine. Neither of you is. Everything gets stuck on \u201CI thought you knew.\u201D",t:"Replace \u201CI thought you knew\u201D with one direct sentence. Short is fine."},
-    "bee|owl":{s:74,g:"One gets it done, one thinks it through. You two rarely make a bad call together.",r:"The Bee wants to move now, the Owl wants more time. The Bee gets impatient, the Owl gets pushed.",t:"Agree on how long the thinking gets. When time's up, move. Give the thinking a deadline."},
-    "cat|cat":{s:76,g:"You both understand distance, neither of you pushes, and being together is easy to breathe in.",r:"You're both so careful. This can last a very long time without ever getting closer.",t:"Once in a while, say the thing that's slightly too much. That's the only way it moves forward."},
+    "otter|otter":{s:76,g:"You both recharge by talking, so everything gets laid out. Very little gets left to sit overnight.",r:"You both want to talk and nobody's listening. On a bad day you both need comforting at the same time, and neither of you has the energy to be the listener.",t:"Take turns being the listener. Ask \u201Cdo you have the energy right now?\u201D before you start."},
+    "otter|bee":{s:80,g:"One gets the feelings out, the other gets the thing done. You work well side by side and it never gets heavy.",r:"The Otter wants to talk about how it felt; the Bee jumps straight to the fix. The Otter ends up feeling skipped over.",t:"Bee, listen all the way through before offering the solution. Even three more minutes changes it."},
+    "otter|cat":{s:54,g:"One warm, one still. Both of you are a bit more yourselves around the other.",r:"The Otter wants to share, the Cat wants quiet. The Otter reads the silence as anger; the Cat finds the Otter a lot.",t:"Cat, when you go quiet, say \u201CI'm just tired, not upset.\u201D That one line stops the Otter spiralling."},
+    "otter|owl":{s:60,g:"The biggest contrast of the four. The Otter pulls the Owl out of the house; the Owl slows the Otter down.",r:"The Otter wants it resolved now; the Owl can't speak until they've finished thinking. That gap gets read as coldness.",t:"Owl, just say \u201CI need time, but I am thinking about it.\u201D The Otter can wait through that."},
+    "bee|bee":{s:68,g:"You both act instead of announce. You work together almost wordlessly \u2014 nothing needs assigning.",r:"Neither of you says how you feel. The task gets done and you call it closed, so none of it has anywhere to go.",t:"Book one hour a week where nothing gets done. Feelings only, no to-do list."},
+    "bee|cat":{s:58,g:"Neither of you wants feelings laid out on the table, so being together costs very little energy.",r:"You both assume the other is fine. Neither of you is. Everything gets stuck on \u201CI thought you knew.\u201D",t:"Replace \u201CI thought you knew\u201D with one direct sentence. Short is fine."},
+    "bee|owl":{s:46,g:"One finishes things, one thinks them through. On decisions that actually matter, the two of you together rarely get it wrong.",r:"The Bee uses doing to avoid thinking; the Owl uses thinking to avoid doing. The Bee reads it as stalling; the Owl reads it as acting without thought. You are both using the thing you're best at to dodge the thing you least want to face — of the four combinations, this is the lowest.",t:"Agree on a deadline to think until. When it's up, move even if it isn't resolved — but hear the Owl's last sentence before you do."},
+    "cat|cat":{s:78,g:"You both understand distance, neither of you pushes, and being together is easy to breathe in.",r:"You're both so careful. This can last a very long time without ever getting closer.",t:"Once in a while, say the thing that's slightly too much. That's the only way it moves forward."},
     "cat|owl":{s:84,g:"The quietest pair. You can sit together saying nothing and it isn't awkward \u2014 that's rare.",r:"You're both running a lot internally and neither of you says it. Small misreadings turn into long-term distance.",t:"Set a standing time to say what's been on your mind. Don't wait for something to be wrong."},
-    "owl|owl":{s:78,g:"You both go deep, so conversations skip the surface and land somewhere real almost immediately.",r:"You're both waiting for the other to start. Two people who think this much often end up with nothing happening at all.",t:"Whoever thinks of it first, say it. Don't wait for the right moment."}
+    "owl|owl":{s:72,g:"You both go deep, so conversations skip the surface and land somewhere real almost immediately.",r:"You're both waiting for the other to start. Two people who think this much often end up with nothing happening at all.",t:"Whoever thinks of it first, say it. Don't wait for the right moment."}
   }
 },
 
@@ -654,6 +654,170 @@ home: {
     "quiet|quiet":{s:64,g:"Neither of you fights for anything, so home is calm and nobody gets hurt.",r:"Neither has opinions, so this family's decisions are permanently made by other people. You both end up feeling it isn't quite your home.",t:"Once a month, each say one thing starting with \u201Cwhat I'd actually like is\u2026\u201D Saying it to each other is enough."},
     "quiet|own":{s:62,g:"Neither of you argues. You're quiet in parallel and you don't intrude on each other.",r:"One is present but silent, the other isn't present. The family has you both, and also somehow doesn't.",t:"Start with one small thing together \u2014 a grocery run. No talking required. Just go."},
     "own|own":{s:54,g:"You both understand needing your own space, so neither drags the other out.",r:"Two closed doors, and this family is now just the people you pass at dinner.",t:"Pick a fixed time, even just supper together. Closeness runs on frequency, not depth."}
+  }
+},
+
+circle: {
+  title:"Your Role in the Group", sub:"What kind of presence you are among friends",
+  lead:'In that group<br>what kind of <em>presence</em> are you?',
+  matchTitle:"How you two work as friends",
+  types:{
+    host:{name:"The Organiser",en:"always the one asking",tag:"Without them, nobody ever actually meets",
+      charge:"Always the one opening the topic, naming a date, chasing people", saying:"\u201CWho's in? Give me a headcount\u201D",
+      love:"Everyone turns up, and everyone has a good time",
+      hate:"Sending it to the group and getting nothing back",
+      secret:"The organising isn't about loving a crowd. It's the fear that if nobody arranges it, everyone quietly drifts apart."},
+    spark:{name:"The Energy",en:"saves the room",tag:"When the room goes flat, they're the one who rescues it",
+      charge:"Catching the dead line, dropping the meme, carrying the awkward bit", saying:"A reaction image",
+      love:"The whole table laughing at once",
+      hate:"Finally being serious and nobody taking it seriously",
+      secret:"The one always joking is usually the one who has no idea how to say they're not okay."},
+    advisor:{name:"The One You DM",en:"quiet until it matters",tag:"Doesn't love the crowd, but everyone messages them privately",
+      charge:"Says little. When they do, it's the point", saying:"\u201CI think you could do it like this\u201D",
+      love:"Someone saying \u201Cthank god I asked you\u201D",
+      hate:"Only being remembered when something goes wrong",
+      secret:"Everyone comes to them for advice. Almost nobody asks how they're doing."},
+    ghost:{name:"The Ghost",en:"back after six months",tag:"Silent for six months, then it's like no time passed",
+      charge:"Reads everything. Replies to almost none of it", saying:"\u201COMG it's been so long\u201D (three months late)",
+      love:"Not seeing someone for ages and there's still no distance",
+      hate:"Nobody thinking of them for the next one",
+      secret:"Not showing up isn't not caring. It's feeling like there's no way back into a conversation that moved on without them."}
+  },
+  questions:[
+    {q:"Someone in the group says \u201Cit's been ages, should we meet?\u201D",o:[
+      ["Immediately start asking when and where","host"],
+      ["\u201C+1\u201D and a sticker","spark"],
+      ["Let them decide. Give an opinion if asked","advisor"],
+      ["See it, mean to reply later (then forget)","ghost"]]},
+    {q:"The day of",o:[
+      ["Arrive early. Hold the place","host"],
+      ["Drive the conversation so everyone gets a turn","spark"],
+      ["Sit and listen. Add something occasionally","advisor"],
+      ["Late, but completely at ease the moment you arrive","ghost"]]},
+    {q:"The conversation dies halfway",o:[
+      ["Change the subject, or suggest going somewhere else","host"],
+      ["Tell a joke, or a story where you're the idiot","spark"],
+      ["Don't see a silence as a problem","advisor"],
+      ["Go on your phone","ghost"]]},
+    {q:"A friend is going through something",o:[
+      ["Rally everyone to help","host"],
+      ["Make them laugh first","spark"],
+      ["DM them. Think it through properly","advisor"],
+      ["Wouldn't know. You usually find out last","ghost"]]},
+    {q:"The group chat",o:[
+      ["I send the most messages in it","host"],
+      ["I handle the stickers and the replies","spark"],
+      ["I rarely post, but I read everything","advisor"],
+      ["99+ unread","ghost"]]},
+    {q:"Everyone's talking about something you weren't part of",o:[
+      ["\u201CWait what? Tell me\u201D","host"],
+      ["Act like you know, laugh along","spark"],
+      ["Work it out from context. No need to ask","advisor"],
+      ["Let it go. Not important","ghost"]]},
+    {q:"What you're actually afraid of",o:[
+      ["That if I stop organising, this group just ends","host"],
+      ["That when I'm serious, nobody takes it seriously","spark"],
+      ["Only being remembered when something breaks","advisor"],
+      ["Nobody thinking of me for the next one","ghost"]]},
+    {q:"What you most want to hear",o:[
+      ["\u201CI'll organise it this time\u201D","host"],
+      ["\u201CAre you okay?\u201D \u2014 the real kind","spark"],
+      ["\u201CHow have you been?\u201D","advisor"],
+      ["\u201CYou have to come next time\u201D","ghost"]]}
+  ],
+  pairs:{
+    "host|host":{s:70,g:"You both organise, so this group will never quietly dissolve.",r:"You both want to run it, so plans collide. And you're both giving, both tired, both waiting for the other to say thanks.",t:"Split it: one does the date, one does the venue. Don't both run the whole thing."},
+    "host|spark":{s:84,g:"One gets people there, one makes them want to stay. This is the strongest pairing in any friend group.",r:"You both work the room, and sometimes it's so full that the quiet friends can't get in.",t:"Leave ten unstructured minutes every time you meet. The quiet ones need the gap to speak."},
+    "host|advisor":{s:72,g:"One moves, one thinks. When the Organiser charges ahead, the Advisor is the one who pulls them back.",r:"The Organiser finds the Advisor cold; the Advisor finds the Organiser loud.",t:"Organiser, ask \u201Cwhat do you reckon?\u201D before you plan. The Advisor will answer when asked."},
+    "host|ghost":{s:52,g:"One keeps looking for people, one barely surfaces \u2014 but the Organiser never writes anyone off.",r:"The Organiser keeps messaging; the Ghost keeps leaving it on read. The Organiser gets tired, and the Ghost gets more embarrassed to reply.",t:"Organiser, switch to twice a year and make it \u201Cyou have to come to this one.\u201D Ask less often and they'll actually show up."},
+    "spark|spark":{s:76,g:"Together you make the whole group loud and happy. Silence doesn't happen.",r:"You're both performing and nobody says the real thing. Great when things are good; when they aren't, you both act fine.",t:"Agree on a code phrase for \u201Cserious now.\u201D Once it's said, no jokes."},
+    "spark|advisor":{s:66,g:"One keeps it light, one keeps it real. Between you the group is both funny and fine.",r:"The Energy keeps playing, and the Advisor feels like nobody listens when it matters.",t:"Advisor, open with \u201CI mean this one seriously.\u201D The Energy will drop the bit when they hear it."},
+    "spark|ghost":{s:58,g:"Neither of you applies pressure. The Ghost likes the Energy best \u2014 no explaining where they've been.",r:"Neither of you initiates. The friendship runs on happening to cross paths, and when you don't, it actually goes quiet.",t:"Energy, send the Ghost a picture now and then. No words needed. One image does it."},
+    "advisor|advisor":{s:74,g:"Neither of you needs the crowd, but when you do talk it goes deep fast.",r:"You're both waiting for the other to start, and neither initiates. Six months can pass.",t:"Fix one call a month. Not a meet-up \u2014 half an hour on video is enough."},
+    "advisor|ghost":{s:62,g:"Neither of you needs constant contact, and the friendship doesn't fade for it. It's a low-effort, high-trust thing.",r:"One only speaks when asked, one only speaks when they surface. Nobody goes first.",t:"Advisor, ask \u201Chow have you been\u201D once. The Ghost has been waiting for someone to ask first."},
+    "ghost|ghost":{s:48,g:"You both understand that not talking isn't not caring, so neither holds it against the other.",r:"You're both waiting for the other to reach out, and three years go by. The feeling is still there; the friendship isn't.",t:"Send \u201Cyou alive?\u201D right now. You're both waiting for that message and both too awkward to send it."}
+  }
+},
+
+future: {
+  title:"You in Ten Years", sub:"Where the choices you're making now lead",
+  lead:'Ten years from now<br>which one are you <em>most likely</em> to be?',
+  matchTitle:"Your next ten years, together",
+  types:{
+    rooted:{name:"Settled",en:"this is enough",tag:"A home, a job you know, the same few friends",
+      charge:"A fixed route, fixed people, knowing what tomorrow looks like", saying:"\u201CThis is enough\u201D",
+      love:"Not jumping around back then \u2014 it's why there's someone to eat dinner with now",
+      hate:"The place you never got to",
+      secret:"Choosing stability isn't a lack of ambition. It's knowing early exactly what you wanted."},
+    roam:{name:"Still Moving",en:"haven't seen enough",tag:"Lived in a lot of places. Seen a lot",
+      charge:"A suitcase that never fully gets unpacked", saying:"\u201CI haven't seen enough yet\u201D",
+      love:"Going when you did \u2014 otherwise you'd still be wondering",
+      hate:"The friends who stayed, who all have homes now",
+      secret:"What frightens someone always in motion isn't exhaustion. It's realising one day that nowhere is waiting for them."},
+    craft:{name:"Ten Years In",en:"just starting to get it",tag:"One thing for ten years, done the way almost nobody can",
+      charge:"The same work every day, slightly different every day", saying:"\u201CI'm only just starting to understand it\u201D",
+      love:"Not swapping to something else halfway",
+      hate:"The other versions of your life you never tried",
+      secret:"Going the distance isn't superior discipline. It's finding early the one thing that doesn't hurt to do."},
+    seeking:{name:"Still Looking",en:"still looking",tag:"Not settled yet. Still trying things",
+      charge:"Another new direction, another fresh start", saying:"\u201CStill looking \u2014 but I haven't stopped\u201D",
+      love:"Not settling for something just to be settled",
+      hate:"The people who knew what they wanted from the start",
+      secret:"Still looking after ten years isn't losing. Plenty of people simply stopped asking themselves the question earlier."}
+  },
+  questions:[
+    {q:"An opportunity comes up, but it means moving far away",o:[
+      ["No. I have a life here already","rooted"],
+      ["Go. Why wouldn't I","roam"],
+      ["Depends whether I can keep doing my thing there","craft"],
+      ["Tempted \u2014 but what happens to all of this?","seeking"]]},
+    {q:"What \u201Cdoing well\u201D looks like to you",o:[
+      ["A settled home and settled people","rooted"],
+      ["Having been a lot of places. Having stories","roam"],
+      ["Being respected for one particular thing","craft"],
+      ["Still having a lot of options open","seeking"]]},
+    {q:"A friend asks what you're doing these days",o:[
+      ["A clear answer. Same thing for years","rooted"],
+      ["Something they've never heard of","roam"],
+      ["One very specific thing you could talk about for an hour","craft"],
+      ["\u201CUh\u2026 trying a few things right now\u201D","seeking"]]},
+    {q:"Three years into something, and it's gone stale",o:[
+      ["Stale or not, I'll keep going","rooted"],
+      ["Drop it. Go do something else","roam"],
+      ["Go deeper \u2014 stale means not deep enough yet","craft"],
+      ["Start looking for the next thing","seeking"]]},
+    {q:"What you're most afraid of wasting",o:[
+      ["The chance to settle","rooted"],
+      ["These years while I can still move","roam"],
+      ["Everything I've already built up","craft"],
+      ["The time spent going the wrong way","seeking"]]},
+    {q:"What you five years ago would say about you now",o:[
+      ["\u201CAbout what I expected\u201D","rooted"],
+      ["\u201CYou actually went\u201D","roam"],
+      ["\u201CYou're STILL doing that?\u201D","craft"],
+      ["\u201CYou still haven't decided?\u201D","seeking"]]},
+    {q:"What you fear about yourself in ten years",o:[
+      ["Regretting settling so early","rooted"],
+      ["Finding out nowhere is waiting for me","roam"],
+      ["Finding out the road got narrow","craft"],
+      ["Still standing here, nothing started","seeking"]]},
+    {q:"If someone could tell you one thing right now",o:[
+      ["\u201CYou chose right\u201D","rooted"],
+      ["\u201CTake your time. You have some\u201D","roam"],
+      ["\u201CPeople are watching what you make\u201D","craft"],
+      ["\u201CIt's okay to still be looking\u201D","seeking"]]}
+  ],
+  pairs:{
+    "rooted|rooted":{s:80,g:"You want the same shape of life, so nothing needs explaining. In ten years you'll probably live in the same neighbourhood and eat together constantly.",r:"You both want stable, so neither pushes the other. A lot of \u201Cwe could have\u201D quietly dissolves into comfortable.",t:"Do one thing neither of you has done, every year. It doesn't have to be big. One."},
+    "rooted|roam":{s:46,g:"One has roots, one has wings. It sounds complementary, and it genuinely is \u2014 if you say it out loud early enough.",r:"One wants to settle, one still wants to go. This isn't solved by arguing; you want differently shaped lives. The longer it's avoided, the more it costs.",t:"Don't leave it to \u201Cwe'll figure it out later.\u201D Say it now: where do you want to be in ten years, and where do I. Then you'll know whether this walks together."},
+    "rooted|craft":{s:74,g:"One keeps the life running, one takes a single thing deep. From outside, people call you two solid.",r:"The one going deep goes further in; the settled one starts to feel left outside of it.",t:"Craft, explain what you're doing until they actually understand it. Not to show off \u2014 so you don't drift."},
+    "rooted|seeking":{s:56,g:"One provides the ground, one provides the possibility. Someone still looking needs something that doesn't move.",r:"The settled one gets anxious \u2014 \u201Cwhen are you going to settle?\u201D \u2014 and the one still looking feels rushed.",t:"Settled, retire the question \u201Cwhen will you settle\u201D and swap it for \u201Cwhat are you trying this time?\u201D Ask about the process, not the outcome."},
+    "roam|roam":{s:70,g:"You're both moving, so nobody gets left. Your ten years will be far more interesting than most people's.",r:"You're both moving, not necessarily in the same direction. And neither has roots, so when you're tired there's nowhere to go back to.",t:"Pick one place and call it home. Go back once a year. You don't have to live there \u2014 just go back."},
+    "roam|craft":{s:60,g:"One sees wide, one digs deep. Your conversations will be more interesting than anyone else's.",r:"One wants to go, one can't \u2014 everything they're building is here. Given time, it becomes two separate lives.",t:"Roam, bring something back every time. Let the one who stayed feel like they went too."},
+    "roam|seeking":{s:64,g:"Neither of you is in a hurry to settle, so nobody rushes anybody. That freedom is genuinely rare.",r:"Neither of you is settled, so neither is this. You could be good for years and never have a \u201Cnext.\u201D",t:"You don't have to define the future, but define the present. Otherwise one of you spends the whole time guessing."},
+    "craft|craft":{s:78,g:"You both know what doing one thing for a long time feels like, so neither rushes the other or finds it boring.",r:"You each disappear into your own thing and can go a whole day without speaking. Not a lack of love \u2014 too much focus.",t:"Protect one meal a day with no work talk. Only the small things that happened today."},
+    "craft|seeking":{s:58,g:"One has found it, one is still looking. The one who found it is living proof that the thing exists.",r:"The one still looking envies it, and feels small next to it. The one who found it doesn't understand \u201Cwhy not just pick one.\u201D",t:"Craft, tell them once how you actually decided back then \u2014 including how unsure you were. That beats any encouragement."},
+    "seeking|seeking":{s:62,g:"You're both looking, and neither laughs at the other. Not being judged is worth a lot.",r:"Neither of you has an answer, so you spiral together \u2014 checking with each other whether you're both doing it wrong.",t:"Replace \u201Care we doing this wrong\u201D with \u201Cwhat did you try this month?\u201D Move forward together instead of doubting together."}
   }
 }
 
