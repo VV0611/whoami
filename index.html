@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>whoami · 慢慢认识自己</title>
-<meta name="description" content="2 分钟的小测验，测完会给你一张手帐风格的档案卡：你的口头禅、最受不了什么、不为人知的小秘密。还能跟另一半配对，看你们最有默契和最容易吵架的地方。华语 / English / 한국어">
+<title>人生档案所 · 慢慢认识自己</title>
+<meta name="description" content="2 分钟的小测验，测完会给你一张手帐风格的档案卡：你的口头禅、最受不了什么、不为人知的小秘密。还能跟另一半、朋友或家人配对，看你们最有默契和最容易吵架的地方。华语 / English / 한국어">
 <meta property="og:type" content="website">
 <meta property="og:title" content="whoami · 慢慢认识自己">
-<meta property="og:description" content="2 分钟测完，拿一张属于你的档案卡。叫另一半也测一次，看你们的配对报告。">
+<meta property="og:description" content="2 分钟测完，拿一张属于你的档案卡。叫身边的人也测一次，看你们的配对报告。">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,23 +15,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FBF6EC; --paper-2:#F4EDDF; --ink:#4A4039; --ink-soft:#9B8B7C;
-  --line:#D9CBB8; --card:#FFFCF6;
-  --c1:#E8A838; --c1-bg:#FCF0D6; --c1-deep:#B47F1E;
-  --c2:#F0806B; --c2-bg:#FDE4DD; --c2-deep:#C25742;
-  --c3:#6E9BC2; --c3-bg:#E1EDF7; --c3-deep:#45709B;
-  --c4:#9B82C9; --c4-bg:#EBE3F7; --c4-deep:#6F56A0;
-  --accent:#E8A838; --accent-bg:#FCF0D6; --accent-deep:#B47F1E;
+  --paper:#FCF8F2; --paper-2:#F5EFE5; --ink:#4F453D; --ink-soft:#978673;
+  --line:#E0D4C3; --card:#FFFDF9;
+  --c1:#D9A463; --c1-bg:#FAF2E5; --c1-deep:#A87936;
+  --c2:#E3998C; --c2-bg:#FBEBE6; --c2-deep:#B96E5F;
+  --c3:#8FAEC8; --c3-bg:#E9F1F8; --c3-deep:#5F819F;
+  --c4:#A896CA; --c4-bg:#F0EAF8; --c4-deep:#7A66A6;
+  --c5:#92B6A4; --c5-bg:#E8F1EC; --c5-deep:#618873;
+  --accent:#D9A463; --accent-bg:#FAF2E5; --accent-deep:#A87936;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   font-family:"PingFang TC","PingFang SC","Hiragino Sans GB","Noto Sans TC","Apple SD Gothic Neo","Malgun Gothic","Microsoft JhengHei",system-ui,sans-serif;
-  color:var(--ink);background:var(--paper);min-height:100dvh;line-height:1.65;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(circle at 12% 16%,rgba(232,168,56,.07) 0 38%,transparent 70%),
-                   radial-gradient(circle at 88% 74%,rgba(155,130,201,.07) 0 38%,transparent 70%);
+  color:var(--ink);background:var(--paper);min-height:100dvh;line-height:1.75;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 16%,rgba(217,164,99,.06) 0 40%,transparent 72%),
+                   radial-gradient(circle at 88% 74%,rgba(168,150,202,.055) 0 40%,transparent 72%);
 }
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.38;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .28 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:10px 18px 46px}
 .hand{font-family:"Caveat",cursive}
@@ -59,9 +60,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .tape.tr{top:-11px;right:16px;transform:rotate(6deg)}
 
 .hero{text-align:center;padding-top:6px;margin-bottom:22px}
-.kicker{display:inline-block;font-size:12px;letter-spacing:.3em;color:var(--ink-soft);
-  border:1.4px dashed var(--line);border-radius:999px;padding:5px 14px;margin-bottom:14px}
-.hero h1{font-size:29px;line-height:1.34;margin:0 0 8px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.2em;color:var(--ink-soft);
+  border:1.4px dashed var(--line);border-radius:999px;padding:5px 15px;margin-bottom:15px}
+.hero h1{font-size:28px;line-height:1.5;letter-spacing:.015em;font-weight:600;margin:0 0 10px}
 .hero h1 em{font-style:normal;color:var(--c2)}
 .hero .sub{font-size:13.5px;color:var(--ink-soft);margin:0}
 
@@ -196,15 +197,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 const UI = {
 zh:{
   code:"zh", htmlLang:"zh-Hant", label:"中文",
-  brand:"档 案 所",
+  brand:"人 生 档 案 所",
   homeTitle:'一个一个<br><em>慢慢认识自己</em>',
   homeSub:"每个测验 8 题・约 2 分钟・测完有一张你的档案卡",
-  metaDesc:"2 分钟的小测验，测完会给你一张手帐风格的档案卡。还能跟另一半配对，看你们最有默契和最容易吵架的地方。",
+  metaDesc:"2 分钟的小测验，测完会给你一张手帐风格的档案卡。还能跟另一半、朋友或家人配对，看你们最有默契和最容易吵架的地方。",
   playNow:"现在玩", soon:"即将推出", played:"玩过了",
   codeTitle:"收到配对码？",
-  codeHint:"输入另一半传给你的 4 位码，就能看到你们的配对报告。",
+  codeHint:"输入对方传给你的 4 位码，就能看到你们的配对报告。",
   codeBtn:"查看", codeErr:"这个码看起来不对，再检查一下？",
-  homeFoot:"测完可以把结果传给另一半<br>两个人都测过，就看得到配对报告",
+  homeFoot:"测完可以把结果传给任何人<br>两个人都测过，就看得到配对报告",
   pickRole:'先选一个<br><em>你的角色</em>',
   pickRoleSub:"只会影响档案卡上的样子，题目和结果都一样",
   girl:"女生", boy:"男生",
@@ -212,17 +213,27 @@ zh:{
   invited:n=>`<b>${n}</b> 邀请你一起测。<br>你测完就会看到你们两个的配对报告。`,
   fourTypes:"四 种 类 型", start:"开始测验",
   yourType:"Y O U R  T Y P E",
-  fields:{charge:["充电方式","电从哪来"],saying:["口头禅","口头禅"],
-          love:["最喜欢","最有电的"],hate:["最受不了","最耗电的"]},
+  fields:{charge:["充电方式","电从哪来","吵完怎么消气","回得多快","怎样才会回血","心动的时候","安全感来自","在家的位置"],
+          saying:["口头禅","口头禅","吵架时会说","常打的一句","累的时候会说","最常说的","结账前会说","最常讲的"],
+          love:["最喜欢","最有电的","这时候最需要","最喜欢收到","最有用的一句","最想收到","花得最爽","最想听到"],
+          hate:["最受不了","最耗电的","最怕听到","最受不了","最不想听到","最怕遇到","最心痛的","最怕听到"]},
   secret:"不为人知的小秘密",
   match:"M A T C H", pct:"契 合 度",
   mGood:"✿ 你们最有默契的地方", mRisk:"⚡ 你们的高危时刻", mTip:"✎ 一句话建议",
   you:"你", them:"他", matchFoot:"配对报告",
-  inviteTitle:"叫另一半也测一次 💞",
-  inviteHint:"把链接或这组码传给他。他测完会拿到一份配对报告，再传回来，你这边也看得到同一份。",
+  invite:{
+    partner:{t:"叫另一半也测一次 💞",h:"把链接或这组码传给他。他测完会拿到一份配对报告，再传回来，你这边也看得到同一份。"},
+    family: {t:"叫家人也测一次 🏠",h:"把链接或这组码传给家人。他测完会拿到一份配对报告，再传回来，你这边也看得到同一份。"},
+    anyone: {t:"找个人测一测 💬",h:"把链接或这组码传给任何人——朋友、家人、另一半都行。对方测完会拿到配对报告，再传回来，你这边也看得到。"}},
+  landTitle:"有人把他的档案卡传给你了",
+  landSub:"补上你的，就能看到你们的匹配度",
+  landBtn:"换我测", theirType:"T A 的 类 型",
+  shareTitle:"把这个网站分享出去 🔗",
+  shareHint:"一共 5 个测验，每个 2 分钟，测完都有一张自己的档案卡。",
+  shareBtn:"复制网址",
   inviteCode:"你 的 邀 请 码",
-  sendBackTitle:"把报告传回给他 💌",
-  sendBackHint:"他那边还看不到这份报告。把下面的链接或配对码传回去，他就能看到一模一样的内容。",
+  sendBackTitle:"把报告传回去 💌",
+  sendBackHint:"对方那边还看不到这份报告。把下面的链接或配对码传回去，对方就能看到一模一样的内容。",
   keepTitle:"把这份报告留下来 🔖",
   keepHint:"这组码就是你们的配对报告，随时输进首页都能再看一次。",
   pairCode:"配 对 码", copy:"复制链接", copied:"已复制 ✓",
@@ -231,22 +242,20 @@ zh:{
   scrollMore:"还有别的可以测",
   moreTitle:"更 多 测 试", moreSub:"一个一个，慢慢把自己看清楚",
   soonList:[
-    {emo:"🏠",t:"家庭角色档案",d:"在家里，你其实站在什么位置"},
     {emo:"🎭",t:"朋友圈角色",d:"在一群人里面，你是哪一种存在"},
-    {emo:"⚡",t:"吵架风格",d:"冲突来的时候，你会变成谁"},
     {emo:"🔮",t:"十年后的你",d:"现在的选择，会把你带去哪里"}]
 },
 en:{
   code:"en", htmlLang:"en", label:"EN",
-  brand:"W H O A M I",
+  brand:"W h o a m I",
   homeTitle:'Get to know yourself,<br><em>one quiz at a time</em>',
   homeSub:"8 questions · about 2 minutes · you get a profile card at the end",
-  metaDesc:"A 2-minute quiz that hands you a scrapbook-style profile card. Pair up with your partner to see where you click and where you clash.",
+  metaDesc:"A 2-minute quiz that hands you a scrapbook-style profile card. Pair up with a partner, a friend or your family to see where you click and where you clash.",
   playNow:"Play", soon:"Coming soon", played:"Done",
   codeTitle:"Got a pairing code?",
   codeHint:"Enter the 4-character code they sent you to see your pairing report.",
   codeBtn:"Open", codeErr:"That code doesn't look right — want to check it?",
-  homeFoot:"Send your result to your partner<br>Once you've both taken it, the pairing report unlocks",
+  homeFoot:"Send your result to anyone<br>Once you've both taken it, the pairing report unlocks",
   pickRole:'First, pick<br><em>your character</em>',
   pickRoleSub:"Only changes how your card looks. Same questions, same result.",
   girl:"Girl", boy:"Boy",
@@ -254,14 +263,24 @@ en:{
   invited:n=>`<b>${n}</b> invited you to take this.<br>Finish it and you'll both see your pairing report.`,
   fourTypes:"F O U R  T Y P E S", start:"Start the quiz",
   yourType:"Y O U R  T Y P E",
-  fields:{charge:["Recharges on","Energy from"],saying:["Catchphrase","Catchphrase"],
-          love:["Loves","Feels alive when"],hate:["Can't stand","Drains them"]},
+  fields:{charge:["Recharges on","Energy from","Cools down","Reply speed","Recovers by","When falling","Feels safe when","At home"],
+          saying:["Catchphrase","Catchphrase","In a fight","Go-to line","When drained","Says most","At checkout","Says most"],
+          love:["Loves","Comes alive","Needs most","Loves getting","What helps","Wants to get","Best spend","Wants to hear"],
+          hate:["Can't stand","Drains them","Can't bear","Can't stand","Don't say","Dreads","Hurts most","Dreads hearing"]},
   secret:"The part nobody knows",
   match:"M A T C H", pct:"M A T C H  S C O R E",
   mGood:"✿ Where you two click", mRisk:"⚡ Where it tends to break", mTip:"✎ One thing to try",
   you:"You", them:"Them", matchFoot:"pairing report",
-  inviteTitle:"Get your partner to take it 💞",
-  inviteHint:"Send them the link or this code. They'll get a pairing report, and when they send it back, you'll see the same one.",
+  invite:{
+    partner:{t:"Get your partner to take it 💞",h:"Send them the link or this code. They'll get a pairing report, and when they send it back, you'll see the same one."},
+    family: {t:"Get your family to take it 🏠",h:"Send them the link or this code. They'll get a pairing report, and when they send it back, you'll see the same one."},
+    anyone: {t:"Get someone to take it 💬",h:"Send the link or code to anyone \u2014 a friend, your family, your partner. They'll get a pairing report, and when they send it back, you'll see it too."}},
+  landTitle:"Someone sent you their card",
+  landSub:"Add yours and you'll both see the match",
+  landBtn:"My turn", theirType:"T H E I R  T Y P E",
+  shareTitle:"Share the site 🔗",
+  shareHint:"Five quizzes, two minutes each, a profile card at the end of every one.",
+  shareBtn:"Copy link",
   inviteCode:"Y O U R  C O D E",
   sendBackTitle:"Send the report back 💌",
   sendBackHint:"They can't see this yet. Send the link or pairing code back and they'll get exactly the same report.",
@@ -273,17 +292,15 @@ en:{
   scrollMore:"There's more to take",
   moreTitle:"M O R E  Q U I Z Z E S", moreSub:"One at a time, until you see yourself clearly",
   soonList:[
-    {emo:"🏠",t:"Your role at home",d:"Where you actually stand in your family"},
     {emo:"🎭",t:"Your role in the group",d:"Who you become in a room full of friends"},
-    {emo:"⚡",t:"How you argue",d:"Who you turn into when things get tense"},
     {emo:"🔮",t:"You in ten years",d:"Where today's choices are quietly taking you"}]
 },
 ko:{
   code:"ko", htmlLang:"ko", label:"한국어",
-  brand:"기 록 소",
+  brand:"인 생 기 록 소",
   homeTitle:'하나씩,<br><em>천천히 나를 알아가기</em>',
   homeSub:"8문항 · 약 2분 · 끝나면 나만의 프로필 카드가 나와요",
-  metaDesc:"2분이면 끝나는 테스트. 다이어리 느낌의 프로필 카드를 받고, 연인과 짝을 맞춰 잘 맞는 부분과 부딪히는 부분까지 확인해요.",
+  metaDesc:"2분이면 끝나는 테스트. 다이어리 느낌의 프로필 카드를 받고, 연인·친구·가족과 짝을 맞춰 잘 맞는 부분과 부딪히는 부분까지 확인해요.",
   playNow:"하러 가기", soon:"준비 중", played:"완료",
   codeTitle:"짝 코드를 받으셨나요?",
   codeHint:"상대가 보낸 4자리 코드를 넣으면 둘의 궁합 리포트를 볼 수 있어요.",
@@ -296,13 +313,25 @@ ko:{
   invited:n=>`<b>${n}</b> 님이 함께 하자고 보냈어요.<br>끝내면 둘의 궁합 리포트가 바로 나와요.`,
   fourTypes:"네 가 지  유 형", start:"테스트 시작",
   yourType:"Y O U R  T Y P E",
-  fields:{charge:["충전되는 순간","에너지는 어디서"],saying:["입버릇","입버릇"],
-          love:["좋아하는 것","살아나는 순간"],hate:["못 견디는 것","방전되는 순간"]},
+  fields:{charge:["충전되는 순간","에너지는 어디서","화 푸는 법","답장 속도","회복하는 법","설렐 때","안심되는 건","집에서의 자리"],
+          saying:["입버릇","입버릇","싸울 때","자주 쓰는 말","지칠 때 하는 말","자주 하는 말","결제 전에","자주 하는 말"],
+          love:["좋아하는 것","살아나는 순간","필요한 것","받으면 좋은 것","도움이 되는 말","받고 싶은 것","제일 신나는 지출","듣고 싶은 말"],
+          hate:["못 견디는 것","방전되는 순간","듣기 싫은 말","못 견디는 것","듣기 싫은 말","제일 무서운 것","제일 아픈 것","듣기 싫은 말"]},
   secret:"아무도 모르는 비밀",
   match:"M A T C H", pct:"궁 합 지 수",
   mGood:"✿ 둘이 제일 잘 맞는 부분", mRisk:"⚡ 부딪히기 쉬운 순간", mTip:"✎ 한마디 조언",
   you:"나", them:"상대", matchFoot:"궁합 리포트",
-  inviteTitle:"상대도 해보게 해요 💞",
+  invite:{
+    partner:{t:"연인에게도 해보게 하기 💞",h:"링크나 이 코드를 보내세요. 상대가 끝내면 궁합 리포트를 받고, 다시 보내주면 나도 같은 걸 볼 수 있어요."},
+    family: {t:"가족에게도 해보게 하기 🏠",h:"링크나 이 코드를 가족에게 보내세요. 끝내면 궁합 리포트를 받고, 다시 보내주면 나도 같은 걸 볼 수 있어요."},
+    anyone: {t:"누구든 같이 해보기 💬",h:"링크나 코드를 누구에게든 보내세요 \u2014 친구, 가족, 연인 다 돼요. 상대가 끝내면 궁합 리포트를 받고, 다시 보내주면 나도 볼 수 있어요."}},
+  landTitle:"누가 자기 카드를 보냈어요",
+  landSub:"내 것만 채우면 둘의 궁합이 나와요",
+  landBtn:"내 차례", theirType:"상 대 의 유 형",
+  shareTitle:"이 사이트 공유하기 🔗",
+  shareHint:"테스트 5개, 하나에 2분. 끝낼 때마다 내 프로필 카드가 나와요.",
+  shareBtn:"주소 복사",
+  inviteTitleOld:"상대도 해보게 해요 💞",
   inviteHint:"링크나 이 코드를 보내세요. 상대가 끝내면 궁합 리포트를 받고, 다시 보내주면 나도 같은 걸 볼 수 있어요.",
   inviteCode:"내  초  대  코  드",
   sendBackTitle:"리포트를 다시 보내주세요 💌",
@@ -315,21 +344,31 @@ ko:{
   scrollMore:"더 해볼 수 있어요",
   moreTitle:"다 른  테 스 트", moreSub:"하나씩, 나를 선명하게",
   soonList:[
-    {emo:"🏠",t:"집에서의 나",d:"가족 안에서 나는 사실 어떤 자리일까"},
     {emo:"🎭",t:"친구들 사이의 나",d:"여럿이 모이면 나는 어떤 사람이 될까"},
-    {emo:"⚡",t:"싸울 때의 나",d:"갈등이 오면 나는 누가 되는가"},
     {emo:"🔮",t:"10년 뒤의 나",d:"지금의 선택이 나를 어디로 데려갈까"}]
 }};
 const LANGS = ["zh","en","ko"];
 
 /* 测验的静态设定（跟语言无关） */
 const TEST_META = {
-  love: { idx:0, emoji:"💞", gendered:true,  art:g=>"chars/"+g+"/", fieldSet:0,
+  love: { idx:0, invite:"partner", emoji:"💞", gendered:true,  art:g=>"chars/"+g+"/", fieldSet:0,
           order:["planner","clingy","timer","kite"], accent:["--c1","--c1-bg","--c1-deep"] },
-  inner:{ idx:1, emoji:"🫧", gendered:false, art:()=>"chars/a/",    fieldSet:1,
-          order:["otter","bee","cat","owl"],        accent:["--c3","--c3-bg","--c3-deep"] }
+  inner:{ idx:1, invite:"anyone", emoji:"🫧", gendered:false, art:()=>"chars/a/",    fieldSet:1,
+          order:["otter","bee","cat","owl"],        accent:["--c3","--c3-bg","--c3-deep"] },
+  fight:{ idx:2, invite:"anyone", emoji:"⚡", gendered:false, art:()=>"chars/g/",    fieldSet:2,
+          order:["hedgehog","puppy","turtle","penguin"], accent:["--c2","--c2-bg","--c2-deep"] },
+  chat: { idx:3, invite:"anyone", emoji:"💬", gendered:false, art:()=>"chars/c/",    fieldSet:3,
+          order:["bolt","readcat","essay","sticker"],    accent:["--c4","--c4-bg","--c4-deep"] },
+  tired:{ idx:4, invite:"anyone", emoji:"🌫️", gendered:false, art:()=>"chars/t/",    fieldSet:4,
+          order:["offline","grit","hug","lowbat"],       accent:["--c5","--c5-bg","--c5-deep"] },
+  romance:{ idx:5, invite:"partner", emoji:"💗", gendered:false, art:()=>"chars/r/", fieldSet:5,
+          order:["direct","watcher","giver","hotcold"],  accent:["--c6","--c6-bg","--c6-deep"] },
+  money:{ idx:6, invite:"anyone",  emoji:"💸", gendered:false, art:()=>"chars/w/",   fieldSet:6,
+          order:["saver","ledger","gifter","joy"],       accent:["--c7","--c7-bg","--c7-deep"] },
+  home: { idx:7, invite:"family",  emoji:"🏠", gendered:true,  art:g=>"chars/h"+g+"/", fieldSet:7,
+          order:["carry","speak","quiet","own"],         accent:["--c8","--c8-bg","--c8-deep"] }
 };
-const TEST_IDS = ["love","inner"];
+const TEST_IDS = ["love","inner","fight","chat","tired","romance","money","home"];
 
 /* ===================== 配对码 ===================== */
 const AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789", M=31, CUBE=M*M*M, K=2731, OFF=619;
@@ -337,6 +376,7 @@ function egcd(a,b){if(!b)return[a,1,0];const[g,x,y]=egcd(b,a%b);return[g,y,x-Mat
 function modinv(a,m){const[g,x]=egcd(((a%m)+m)%m,m);return g===1?((x%m)+m)%m:1;}
 const KINV=modinv(K,CUBE);
 const packV=(t,gA,gB,a,b)=>((((t*2+gA)*2+gB)*5+a)*5+b);
+const MAXV=packV(15,1,1,4,4);   // 1599，远小于 31^3=29791，所以码还是 4 位
 function unpackV(v){const b=v%5;v=(v-b)/5;const a=v%5;v=(v-a)/5;const gB=v%2;v=(v-gB)/2;const gA=v%2;return{testIdx:(v-gA)/2,gA,gB,a,b};}
 function makeCode(t,gA,gB,a,b){
   let x=(packV(t,gA,gB,a,b)*K+OFF)%CUBE,s="";
@@ -352,7 +392,7 @@ function readCode(code){
   if(AB[sum%M]!==s[3])return null;
   let x=0;for(const c of body)x=x*M+AB.indexOf(c);
   const v=(((x-OFF)%CUBE+CUBE)*KINV)%CUBE;
-  if(v>199)return null;
+  if(v>MAXV)return null;                       // MAXV 已留到 16 个测验，加测验不必再动
   const r=unpackV(v);
   if(r.testIdx>=TEST_IDS.length||r.a>3)return null;
   return r;
@@ -360,7 +400,7 @@ function readCode(code){
 
 /* ===================== 状态 ===================== */
 let LANG="zh", L=UI.zh, DATA=null, T=null;
-let gender="m", pGender="m", idx=0, answers=[], partnerType=null;
+let gender="m", pGender="m", idx=0, answers=[], partnerType=null, QORDER=null;
 let pending=null;                       // 语言切换后要回到哪一页
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -371,6 +411,11 @@ const top0=()=>window.scrollTo({top:0,behavior:"instant"});
 const fld=(key)=>L.fields[key][T?TEST_META[T.id].fieldSet:0];
 
 function bindTest(id){ T = Object.assign({id}, TEST_META[id], DATA[id]); return T; }
+function shuffle(a){ a=a.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a; }
+// 存的是「选项的原始索引顺序」，所以切语言时沿用同一份，顺序不会突然跳掉
+function buildOrder(){ QORDER = T.questions.map(q => shuffle(q.o.map((_,i)=>i))); }
 function theme(t){
   const r=document.documentElement.style, c=t?t.accent:["--c1","--c1-bg","--c1-deep"];
   r.setProperty("--accent",`var(${c[0]})`);
@@ -481,7 +526,25 @@ function openCode(r){
   bindTest(TEST_IDS[r.testIdx]); theme(T);
   if(r.b<4){ showMatch(T.order[r.a], r.gA?"f":"m", T.order[r.b], r.gB?"f":"m", null); return; }
   partnerType=T.order[r.a]; pGender=r.gA?"f":"m";
-  T.gendered ? renderGender() : (gender="m",preload(T,gender),renderIntro());
+  renderInviteLand();
+}
+/* 被邀请的人先看到邀请他的那张卡：有东西看，才有动机测 */
+function renderInviteLand(){
+  theme(T); pending=renderInviteLand;
+  app.innerHTML=`
+  <div class="hero" style="margin-bottom:10px">
+    <span class="kicker">${esc(T.title)}</span>
+    <h1 style="font-size:24px">${esc(L.landTitle)}</h1>
+    <p class="sub">${esc(L.landSub)}</p>
+  </div>`
+  + profileCard(partnerType,pGender,"them")
+  + `<button class="btn" id="go2" style="margin-top:18px">${esc(L.landBtn)}</button>
+     <button class="back" id="bk2">${esc(L.backHome)}</button>`;
+  document.getElementById("go2").onclick=()=>{
+    T.gendered ? renderGender() : (gender="m",preload(T,gender),renderIntro());
+  };
+  document.getElementById("bk2").onclick=()=>{partnerType=null;renderHome();};
+  top0();
 }
 
 /* ===================== 性别 ===================== */
@@ -531,7 +594,7 @@ function renderIntro(){
   </div>
   <button class="btn" id="go">${esc(L.start)}</button>
   <button class="back" id="bk">${esc(L.backHome)}</button>`;
-  document.getElementById("go").onclick=()=>{idx=0;answers=[];renderQ();};
+  document.getElementById("go").onclick=()=>{idx=0;answers=[];buildOrder();renderQ();};
   document.getElementById("bk").onclick=renderHome;
   top0();
 }
@@ -540,13 +603,14 @@ function renderIntro(){
 function renderQ(){
   pending=renderQ;
   const q=T.questions[idx], n=T.questions.length;
+  const ord=(QORDER&&QORDER[idx])||q.o.map((_,i)=>i);
   app.innerHTML=`
     <div class="bar"><i style="width:${(idx/n)*100}%"></i></div>
     <div class="step"><b>${idx+1}</b> / ${n}</div>
     <div class="qcard"><div class="tape tl"></div>
       <div class="qnum hand">Q${idx+1}</div>
       <p class="qtext">${esc(q.q)}</p>
-      ${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("")}
+      ${ord.map(oi=>`<button class="opt" data-i="${oi}">${esc(q.o[oi][0])}</button>`).join("")}
     </div>
     <button class="back" id="bk">${esc(idx>0?L.backPrev:L.backHome)}</button>`;
   requestAnimationFrame(()=>{const b=app.querySelector(".bar i"); if(b) b.style.width=((idx+1)/n)*100+"%";});
@@ -562,12 +626,13 @@ function tally(){
 }
 
 /* ===================== 结果 ===================== */
-function profileCard(me){
+function profileCard(me,g,who){
+  g = g || gender;
   const y=T.types[me];
   return `
   <div class="shot"><div class="tape tl"></div><div class="tape tr"></div>
-    <div class="shot-head"><div class="lbl">${esc(L.yourType)}</div><div class="en hand">${esc(y.en)}</div></div>
-    <div class="polaroid"><div class="frame">${img(T,me,gender)}</div>
+    <div class="shot-head"><div class="lbl">${esc(who==="them"?L.theirType:L.yourType)}</div><div class="en hand">${esc(y.en)}</div></div>
+    <div class="polaroid"><div class="frame">${img(T,me,g)}</div>
       <div class="cap hand">${esc(TEST_META[T.id].emoji+" "+y.name)}</div></div>
     <div class="tname">${esc(y.name)}</div>
     <div class="tline">${esc(y.tag)}</div>
@@ -614,8 +679,14 @@ function inviteBox(title,hint,label,code){
     <div class="bigcode"><div class="cl">${esc(label)}</div><div class="cv">${esc(code)}</div></div>
     <button class="btn" id="cp">${esc(L.copy)}</button></div>`;
 }
+const IV=()=>L.invite[TEST_META[T.id].invite||"anyone"];
+const siteLink=()=>location.origin+location.pathname+(LANG!=="zh"?"?lang="+LANG:"");
+const shareBox=()=>`<div class="invite sharebox">
+  <h3>${esc(L.shareTitle)}</h3><p>${esc(L.shareHint)}</p>
+  <button class="btn" id="sp">${esc(L.shareBtn)}</button></div>`;
 const nextBox=()=>`<div class="series" style="margin-top:22px">
   <div class="sh">${esc(L.nextTitle)}</div><p class="ss">${esc(L.nextSub)}</p>${seriesList(T.id)}</div>
+  ${shareBox()}
   <p class="foot">${esc(L.shotFoot)}</p>`;
 
 function showMatch(aT,aG,bT,bG,youAre){
@@ -624,7 +695,7 @@ function showMatch(aT,aG,bT,bG,youAre){
   pending=()=>showMatch(aT,aG,bT,bG,youAre);
   app.innerHTML = matchCard(aT,aG,bT,bG,youAre)
     + inviteBox(L.keepTitle,L.keepHint,L.pairCode,code) + nextBox();
-  copyBtn(linkFor(code)); wireCards(); top0();
+  copyBtn(linkFor(code)); copyBtn(siteLink(),"sp"); wireCards(); top0();
 }
 function renderDone(me,other){
   theme(T); mem.save("whoami_"+T.id,me);
@@ -634,17 +705,17 @@ function renderDone(me,other){
                         T.order.indexOf(other), T.order.indexOf(me));
     app.innerHTML = matchCard(other,pGender,me,gender,"b") + profileCard(me)
       + inviteBox(L.sendBackTitle,L.sendBackHint,L.pairCode,code) + nextBox();
-    copyBtn(linkFor(code));
+    copyBtn(linkFor(code)); copyBtn(siteLink(),"sp");
   }else{
     const code=makeCode(TEST_META[T.id].idx, gender==="f"?1:0, 0, T.order.indexOf(me), 4);
     app.innerHTML = profileCard(me)
-      + inviteBox(L.inviteTitle,L.inviteHint,L.inviteCode,code) + nextBox();
-    copyBtn(linkFor(code));
+      + inviteBox(IV().t,IV().h,L.inviteCode,code) + nextBox();
+    copyBtn(linkFor(code)); copyBtn(siteLink(),"sp");
   }
   wireCards(); top0();
 }
-function copyBtn(url){
-  const b=document.getElementById("cp"); if(!b) return;
+function copyBtn(url,id){
+  const b=document.getElementById(id||"cp"); if(!b) return;
   b.onclick=async()=>{
     try{ await navigator.clipboard.writeText(url); }
     catch(_){ const ta=document.createElement("textarea"); ta.value=url; ta.style.position="fixed";
